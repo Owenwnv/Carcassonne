@@ -20,6 +20,10 @@ Pour la deuxième semaine, nous nous sommes penchés sur les divers langages à 
 Nous nous sommes aussi attardé sur d'autres langages à utiliser pour les autres aspects du projet à coder. Dans un premier lieu nous avons pensé à créer le "monde" en java. C'est à dire créer le plateau, les tuiles, les joueurs ect... en java ainsi que l'interface graphique. Puis nous avons beaucoup discuté à propos du langage haskell notamment pour l'arbitre et l'ia. Nous avons pensé à ce langage du à sa "resistance" aux effets de bords.
 faire les signatures des classes a finir
 
+java : base jeu + interface graphique
+python : record + replay + websocket
+haskell : arbitre + IA + regles 
+
 # semaine 3
 Cette semaine nous avons encore discuté de l'organisation du projet et des logiciels comme par exemple comment coder les règles et avec quel langage. Après concertation on a décidé d'utiliser haskell car on estime que la programmation fonctionnelle facilite l'implémentation de cette tache et nous evite de faire du code long ainsi que plusieurs fichiers. On s'est divisé en 2 groupes aujourd'hui, l'un complétant la base du jeu en java avec la signature des classes ainsi que le début de certaines méthodes. L'autre groupe s'est penché sur les règles du jeu carcassone. On a établi un premier squelette de règles permettant de comprendre comment le jeu fonctionne avec aussi des indications et des idées d'implémentations des règles ainsi que de l'arbitre. Comme par exemple l'utilisation des parser pour les tuiles ou l'usage d'une boucle (ou méthode recursive) pour l'arbitre permettant la continuité ou la fin du jeu.
 Pour la semaine prochaine, idéalement continuer et finir les classes et la base du jeu en java comme avec les tuiles et commencer à coder les règles en haskell. Puis discuter du websocket.

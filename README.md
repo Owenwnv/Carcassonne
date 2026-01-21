@@ -20,6 +20,10 @@ Pour la deuxième semaine, nous nous sommes penchés sur les divers langages à 
 Nous nous sommes aussi attardé sur d'autres langages à utiliser pour les autres aspects du projet à coder. Dans un premier lieu nous avons pensé à créer le "monde" en java. C'est à dire créer le plateau, les tuiles, les joueurs ect... en java ainsi que l'interface graphique. Puis nous avons beaucoup discuté à propos du langage haskell notamment pour l'arbitre et l'ia. Nous avons pensé à ce langage du à sa "resistance" aux effets de bords.
 faire les signatures des classes a finir
 
+java : base jeu + interface graphique
+python : record + replay + websocket
+haskell : arbitre + IA + regles 
+
 # semaine 3
 
 # semaine 4

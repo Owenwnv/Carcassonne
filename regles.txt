@@ -1,0 +1,98 @@
+regle du jeu
+
+72 tuiles, tuile de depart plus foncé et placée au centre par un joueur, les autres sont mélangés et mis dans une pile accessbile par les joueurs
+
+meeples (sorte de pion ) de plusieurs couleurs (j,v,r,n,b), 5 abbées (plusieurs couleurs et extension)
+
+7 meeples par joueur, initialement placés sur la case 0 (c peu et c normal et voulu)
+
+but du jeu : Les joueurs placent des tuiles tour après tour. C’est ainsi que le paysage formé de routes, de villes, d’abbayes et de prés sera créé et développé. Vous poserez vos meeples sur ces tuiles comme brigands, chevaliers, moines ou paysans afin de marquer des points. Les points seront notés pendant et à la fin de la partie. Le joueur qui aura le plus de points après le décompte final sera déclaré vainqueur, après, il ne fait aucun doute, une chaude lutte.
+
+les roles (brigands, chevaliers, moines, paysans) peuvent changer (voyageurs,chevaleresse,nonnes,paysannes)
+certains autres roles sont envisageables
+
+deroulement du jeu :
+1 : Le joueur doit piocher une tuile Terrain d’une pile et la placer face visible à côté de toute tuile déjà présente pour prolonger le paysage
+Dans le cas rare où une tuile ne peut être légalement placée nulle part, et que tous les joueurs sont d’accord, elle est retirée du jeu, et le joueur en tire une autre 
+
+2 : Le joueur peut poser un meeple de sa réserve sur la tuile qui vient d’être placée.
+Pour poser un meeple comme brigrand il faut le faire sur une section de route (possible quesi pas de brigand sur cette route ) Si route n’est pas complétée, il n’y a pas d’évaluation (action 3) et le joueur suivant effectue son tour.
+Ensuite le joueur adverse pose une tuile pour completer le paysage (comme une route par exemple) puis pose un meeple soit comme brigand soit comme chevalier
+Le choix de poser un meeple est optionnel
+
+3 : Le joueur doit évaluer toute zone complétée par le placement de la tuile.
+Pour qu’une route soit complétée, ses deux extrémités doivent être reliées à un village [8], une ville ou une abbaye, ou entre elles en formant une boucle 
+elle peut pas se terminer dans le vide
+completer une route rapporte 1 points par tuile. Les points vont au joueur qui a placé la majorité de meeple sur cette route. Si nb meeple execo les 2 joueurs marquent les points
+Une fois l'évaluation faite et les points rapportés les meeples retournent dans la reserve de leur proprio
+
+villes :
+
+Comme d’habitude, vous piochez une tuile pour créer le paysage. Bien entendu, l’illustration doit se continuer. Par exemple, une section de ville doit être reliée à une ville ouverte. 
+Le « coin à coin » n’est pas une connexion. Les sections ne peuvent être reliées que sur les bords. Dans l’exemple montré, il y a deux villes en ce moment
+vous vérifiez s’il y a un meeple comme chevalier dans la ville. Comme il n’y en a pas, vous pouvez poser un de vos meeples comme chevalier dans cette ville. 
+
+Lorsqu'une ville est complétée il y a évaluation. Une ville est considérée comme complétée lorsqu’elle est entourée de mur et qu’il n’y a pas de trou à l’intérieur.
+Chaque tuile dans une ville complétée rapporte 2 points. De plus, chaque blason dans une ville complétée rapporte 2 points de plus
+Donc si la ville fait 3 tuiles on rapporte 6 points et si ya un blason dans la ville on a 2 points en plus donc 8 au total. Ici
+c'est bien d'utiliser les parser ex c-f-c-f pour une tuile et si C majuscule alors c un blason.
+ce n'est pas limité à un seul blason. Une ville peut contenir autant de blasons que de tuiles qui la composent. (2 city avc 2 blasons sur une tuile a discuter si pas connecté 2 villes distinctes sinn 1 seule)
+
+
+abbaye :
+ Les abbayes sont toujours représentées au centre des tuiles
+ Il est possible de poser un meeple comme moine dans une abbaye.
+ Une abbaye est complétée lorsqu’elle est complètement entourée de tuiles. Lors de l’évaluation, une abbaye complétée rapporte 1 point par tuile la complétant (incluant celle de l’abbaye).
+En plaçant cette tuile, vous complétez l’abbaye, ce qui vous permet de marquer 9 points et de reprendre le meeple
+
+
+résumé : 
+1. Placement d’une tuile
+
+    Vous devez poser la tuile piochée de façon à ce qu’elle continue le paysage et l’illustration.
+    Dans de très rares cas, il est possible que vous ne puissiez pas placer la tuile. Remettez alors la tuile dans la boite et piochez-en une nouvelle [6].
+
+2. Pose d’un meeple
+
+    Vous pouvez poser un meeple sur la tuile que vous venez de placer.
+    Vous ne pouvez pas poser un meeple dans une zone où il y a déjà au moins un meeple.
+
+3. Évaluation des zones
+
+    Une route est complétée lorsque ces deux extrémités mènent à un village, une ville, une abbaye ou qu’elles font une boucle. Chaque tuile d’une route complétée rapporte 1 point.
+    Une ville est complétée lorsqu’elle est entourée de murs et qu’il n’y a pas de trou. Chaque tuile d’une ville complétée rapporte 2 points et chaque blason 2 points de plus.
+    Une abbaye est complétée lorsqu’elle est complètement entourée de 8 tuiles. Chacune des tuiles de l’abbaye (les 8 l’entourant et l’abbaye elle-même) rapporte 1 point.
+    Une évaluation a toujours lieu à la fin du tour d’un joueur. À ce moment, tous les joueurs possédant un meeple dans une zone complétée marquent des points [13].
+    Après chaque évaluation, retournez tous les meeples avec lesquels vous avez marqué des points dans la réserve de leur propriétaire.
+    Si plusieurs joueurs sont impliqués dans l’évaluation d’une même zone complétée, c’est le joueur qui possède le plus de meeples dans cette zone (route ou ville) qui marque la totalité des points. Dans un cas où plusieurs joueurs possèdent le même nombre de meeples dans une telle zone, chacun de ces joueurs marque la totalité des points.
+
+Fin de la partie et évaluation finale : 
+la partie se termine si ya plus de tuiles dans la pile. Si la derniere tuile ne peut pas etre placée elle est "défaussée" donc on l'ignore et on met fin au jeu
+
+Une fois la partie terminée, tous les meeples encore en jeu sont évalués :
+
+    Chaque route incomplète rapporte 1 point par tuile, comme durant la partie.
+    Chaque ville incomplète rapporte 1 point par tuile et 1 point par blason, ce qui représente la moitié des points.
+    Chaque abbaye incomplète vaut 1 point plus 1 point par tuile adjacente, comme durant la partie.
+par rapports aux villes, routes ou abbaye incomplètes les points vont au joueur qui a le plus de meeple dans cette zone
+
+
+cas particulier et regles a definir :
+un joueur ne peut placer qu'un meeple par tour
+On peut completer une route ou ya deja un brigand et ensuite placer le notre pour ainsi aussi gagner les points comme l'adversaire (techniquement faux selon gemini a revoir ici)
+La seule contrainte imposée par le jeu (et donc par ton programme Arbitre), c'est que les bords de la tuile correspondent. Donc on peut placer une route de sorte a ne pas completer une route comme ca on esqiuve le brigand sil ya
+
+
+3. La "Tuile Impossible" (Boucle potentielle)
+
+Tu dis : "Dans le cas rare où une tuile ne peut être légalement placée... le joueur en tire une autre".
+
+C'est une bonne règle (anti-frustration), mais attention à l'algorithme :
+
+    Si le joueur tire une tuile impossible, il en tire une autre.
+
+    Et si la 2ème est aussi impossible ? Et la 3ème ?
+
+    Règle technique à valider : L'arbitre doit continuer à faire piocher ("Discard loop") jusqu'à trouver une tuile jouable ou jusqu'à ce que la pile soit vide.
+
+    

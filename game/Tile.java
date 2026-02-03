@@ -17,4 +17,31 @@ public class Tile {
     public String toString() {
         return code;
     }
+
+    public String getSide(int index) {
+        String[] parts = code.split("-");
+        return parts[index];
+    }
+
+    public String getNorth() {
+        return getSide(0);
+    }
+
+    public String getEast() {
+        return getSide(1);
+    }
+
+    public String getSouth() {
+        return getSide(2);
+    }
+
+    public String getWest() {
+        return getSide(3);
+    }
+
+    public void rotateRight() {
+        String[] p = code.split("-");
+        String newCode = p[3] + "-" + p[0] + "-" + p[1] + "-" + p[2];
+        code = newCode;
+    }
 }

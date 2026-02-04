@@ -18,6 +18,10 @@ public class Tile {
         return code;
     }
 
+    public boolean isBlason(){
+        return  this.code == "C" ;
+    }
+
     public String getSide(int index) {
         String[] parts = code.split("-");
         return parts[index];

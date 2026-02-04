@@ -29,6 +29,9 @@ Cette semaine nous avons encore discuté de l'organisation du projet et des logi
 Pour la semaine prochaine, idéalement continuer et finir les classes et la base du jeu en java comme avec les tuiles et commencer à coder les règles en haskell. Puis discuter du websocket.
 
 # semaine 4
+Cette semaine nous avons beaucoup discuté notamment sur la structure global du projet comme la refonte du dépot git ainsi que la définition de l'uml sur le projet global. Nous avons appuyé nos décisions sur les choix de langages. Nous avons choisi java pour le board et la base du jeu ainsi que l'interface graphique du jeu. Nous avons choisi ce langage car nous sommes assez confortable sur la programmation objet en java et c'est le langage avec lequele nous avons le plus d'expérience grâce aux anciens projets effectué. Nous avons choisi le python pour le coté protocole et réseaux. Nous avons choisi python pour sa facilité à utiliser la librairie websocket car nous sommes moins à l'aise avec la partie réseaux en java. C'est pour cela que nous nous sommes orientés vers python pour sa facilité. Nous avons choisi le haskell pour les règles et l'arbitre car si nous les avons implémenté en java ou python les méthodes seraient trop longues et complexes. Le haskell va nous permettre de simplifier ces parties du projet. En effet avec le haskell nous aurons des méthodes simples, clairs et structurés. De plus nous réduisons considérablement le nombre de fichiers.
+Nous avons aussi beaucoup avancé sur la partie java, plus précisemment sur le board et les tuiles ainsi que sur la partie protocole et reseaux avec le client ainsi qu'une redefinition du record.
+Pour le travail qui reste à faire maintenant que les règles et la structure du projet et clair, il faut avancer sur le code notamment la partie haskell et python.
 
 # semaine 5
 

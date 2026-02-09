@@ -1,4 +1,4 @@
-package src.test.java.game;
+package game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

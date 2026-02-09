@@ -1,4 +1,4 @@
-package src.main.java.game.util;
+package game.util;
 
 import java.util.Objects;
 

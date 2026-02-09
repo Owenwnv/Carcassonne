@@ -1,9 +1,9 @@
-package src.main.java.game;
+package game;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import src.main.java.game.util.Position;
+import game.util.Position;
 
 public class Board {
 

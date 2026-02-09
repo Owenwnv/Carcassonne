@@ -1,4 +1,4 @@
-package game;
+package src.test.java.game;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,7 +18,7 @@ class TileTest {
     @Test
     void testRotateRight() {
         Tile tile = new Tile("c-r-f-s");
-        
+
         tile.rotateRight();
 
         assertEquals("s", tile.getNorth(), "L'ancien Ouest doit devenir le Nord");

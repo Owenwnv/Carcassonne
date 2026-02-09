@@ -1,4 +1,4 @@
-package game.util;
+package src.main.java.game.util;
 
 public enum Direction {
     NORTH,

@@ -19,7 +19,7 @@ public class Tile {
     }
 
     public boolean isBlason(){
-        return  this.code == "C" ;
+        return "C".equals(this.code);
     }
 
     public String getSide(int index) {

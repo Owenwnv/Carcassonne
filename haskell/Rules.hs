@@ -16,3 +16,7 @@ data Tuile = Tuile
 
 type Coordonnee = (Int, Int)
 type Plateau = Map.Map Coordonnee Tuile
+
+rotate :: Tuile -> Tuile
+rotate (Tuile n e s o) = (Tuile o n e s)
+

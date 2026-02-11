@@ -80,4 +80,8 @@ voisins (x,y) = [(x,y-1), (x+1,y), (x,y+1), (x-1,y)]
 voisinsVide :: Coordonnee -> Board -> [Coordonnee]
 voisinsVide (x,y) board = filter (\e -> Map.notMember e board) (voisins (x,y))
 
+getEmptyLocations :: Board -> [Coordonnee]
+getEmptyLocations board = if Map.null board then [(0,0)] else  nub (Map.foldrWithKey f [] board)
+    where
+        f c@(x,y) t acc = acc ++ (voisinsVide c board)      
 

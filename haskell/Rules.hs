@@ -92,3 +92,16 @@ getPlayableLocations board t = aux t (getEmptyLocations board)
         aux t1 [] = []
         aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c || fitsAt board (rotate(rotate (rotate (rotate t1)))) c = c : aux t1 cs
                                              | otherwise = aux t1 cs
+
+testerRotation :: Board -> Tuile -> Coordonnee -> Int -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee
+testerRotation board t c 0 | fitsAt board t c = [(c,t)]
+                           | otherwise = []
+testerRotation board t c k | fitsAt board t1@(last (take k (iterate rotate t))) c = (c,t1) : testerRotation board t c (k-1)
+                           | otherwise = testerRotation board t c (k-1)
+
+
+legalMoves :: Board -> Tuile -> [Coordonnee,Tuile] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
+legalMoves board t = aux t (getPlayableLocations boatd t)
+    where 
+        aux t1 [] = []
+        aux t1 (c:cs) =

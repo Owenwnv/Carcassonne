@@ -85,3 +85,10 @@ getEmptyLocations board = if Map.null board then [(0,0)] else  nub (Map.foldrWit
     where
         f c@(x,y) t acc = acc ++ (voisinsVide c board)      
 
+
+getPlayableLocations :: Board -> Tuile -> [Coordonnee]
+getPlayableLocations board t = aux t (getEmptyLocations board)
+    where
+        aux t1 [] = []
+        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c || fitsAt board (rotate(rotate (rotate (rotate t1)))) c = c : aux t1 cs
+                                             | otherwise = aux t1 cs

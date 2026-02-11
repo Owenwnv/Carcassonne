@@ -77,5 +77,7 @@ fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
 voisins :: Coordonnee -> [Coordonnee]
 voisins (x,y) = [(x,y-1), (x+1,y), (x,y+1), (x-1,y)]
 
-     
+voisinsVide :: Coordonnee -> Board -> [Coordonnee]
+voisinsVide (x,y) board = filter (\e -> Map.notMember e board) (voisins (x,y))
+
 

@@ -10,26 +10,61 @@ data Tuile = Tuile
     , est   :: Terrain
     , sud   :: Terrain
     , ouest :: Terrain
+    , centre :: Maybe Terrain
     } deriving (Show, Eq)
 
--- Rajouter un maybe mais à discuter
-
 type Coordonnee = (Int, Int)
-type Plateau = Map.Map Coordonnee Tuile
+type Board = Map.Map Coordonnee Tuile
 
 rotate :: Tuile -> Tuile
-rotate (Tuile n e s o) = (Tuile o n e s)
+rotate (Tuile n e s o c ) = (Tuile o n e s c)
 
 parseTile :: String -> Tuile
 parseTile cs = do
-    (n, s1) <- prochainChar s
+    (n, s1) <- prochainChar cs
     (e, s2) <- prochainChar s1
     (s, s3) <- prochainChar s2
-    (o, _)  <- prochainChar s3
-    return (Tuile n e s o)
+    (o, s4)  <- prochainChar s3
+    (c, _) <- prochainChar s4
+    return (Tuile n e s o c)
     where
         prochainChar (x:xs) | x == '-' = prochainChar xs  
                             | otherwise = (x, xs)
 
 sides :: Tuile -> (Terrain -> Terrain -> Terrain -> Terrain) -- récupérer les terrains (ville ou routes) d'une tuile
-sides (Tuile n e s o) = (n e s o)
+sides (Tuile n e s o c) = (n e s o c)
+
+-- rajouter une fonction pour avoir qu'un seul side ?
+
+compatible :: Terrain -> Terrain -> Bool
+compatible Ville Ville = True
+compatible Ville VilleBlason = True
+compatible Ville _ = False
+compatible VilleBlason VilleBlason = True
+compatible VilleBlason Ville = True
+compatible VilleBlason _ = False
+compatible Route Route = True
+compatible Route _ = False
+compatible Pre Pre = True
+compatible Pre _ = False
+
+
+-- regarde si on peut placer une tuile a une coordonnee dans le board
+fitsAt :: Board -> Tuile -> Coordonnee -> Bool
+fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
+                                            True -> False
+                                            False -> case Map.member (x, y-1) board || Map.member (x+1, y) || Map.member (x, y+1) || Map.member (x-1, y) of
+                                                        False -> False
+                                                        True -> check (x, y-1) 0 board && check (x+1, y) 1 board && check (x, y+1) 2 board && check (x-1, y) 3 board
+    where
+            check p@(c1,c2) k plateau = case Map.lookup p plateau of
+                                            Just (Tuile n1 e1 s1 o1 _) -> case k of
+                                                                        0 -> compatible n s1
+                                                                        1 -> compatible e o1
+                                                                        2 -> compatible s n1
+                                                                        3 -> compatible o e1
+                                                                        _ -> False
+                                            Nothing -> True
+
+                                                                                                                                                                                 
+

@@ -5,7 +5,7 @@ import websockets
 
 async def main():
     if len(sys.argv) < 3:
-        print("usage: python replay.py ws://localhost:3000 fichier [vitesse]", file=sys.stderr)
+        print("usage: python replay.py ws://localhost:3000 fichier ", file=sys.stderr)
         return
     
     adress, filename = sys.argv[1], sys.argv[2]

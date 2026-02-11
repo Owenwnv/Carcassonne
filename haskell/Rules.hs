@@ -29,4 +29,7 @@ parseTile cs = do
     return (Tuile n e s o)
     where
         prochainChar (x:xs) | x == '-' = prochainChar xs  
-                            | otherwise = (x, xs) 
+                            | otherwise = (x, xs)
+
+sides :: Tuile -> (Terrain -> Terrain -> Terrain -> Terrain) -- récupérer les terrains (ville ou routes) d'une tuile
+sides (Tuile n e s o) = (n e s o)

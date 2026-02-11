@@ -1,5 +1,5 @@
 module GameModel where
-
+import Data.List (nub)
 import qualified Data.Map as Map
 
 data Terrain = Ville | VilleBlason | Route  | Pre  
@@ -73,5 +73,9 @@ fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
                                                                         _ -> False
                                             Nothing -> True
 
-                                                                                                                                                                                 
+
+voisins :: Coordonnee -> [Coordonnee]
+voisins (x,y) = [(x,y-1), (x+1,y), (x,y+1), (x-1,y)]
+
+     
 

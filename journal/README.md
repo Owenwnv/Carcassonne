@@ -40,6 +40,7 @@ Pour le travail qui reste à faire maintenant que les règles et la structure du
 # semaine 5
 
 Tests pour Tile, Board et Position, réorganisation des dossiers java pour l'implémentation de maven afin de compiler et exécuter les tests facilement et écrivant `mvn test`
+Cette semaine, on a presque terminé tout le module Rules.hs en Haskell. La gestion du plateau avec Map, la vérification des placements et la liste des coups possibles sont opérationnelles. On a commencé à regarder l'Arbitre et l'IA, mais on a décidé que ce n'était pas prioritaire pour l'instant : on préfère d'abord avoir une logique de jeu (règles et scoring) parfaitement stable. Enfin comme objectif il faut continuer ce que nous avons déja commencé puis aussi commencer la partie interface graphique.
 
 # semaine 6
 

@@ -101,7 +101,7 @@ testerRotation board t c k | fitsAt board t1@(last (take k (iterate rotate t))) 
 
 
 legalMoves :: Board -> Tuile -> [Coordonnee,Tuile] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
-legalMoves board t = aux t (getPlayableLocations boatd t)
+legalMoves board t = aux t (getPlayableLocations board t)
     where 
         aux t1 [] = []
-        aux t1 (c:cs) =
+        aux t1 (c:cs) = (testerRotation board t1 c 4) ++ aux t1 cs -- a revoir ici pas sur

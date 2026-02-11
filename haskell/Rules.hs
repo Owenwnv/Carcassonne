@@ -19,20 +19,27 @@ type Board = Map.Map Coordonnee Tuile
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c)
 
-parseTile :: String -> Tuile
+charToTerrain :: Char -> Terrain
+charToTerrain 'c' = Ville
+charToTerrain 'C' = VilleBlason
+charToTerrain 'r' = Route
+charToTerrain 'f' = Pre
+charToTerrain _ = Pre -- mettre un cas d'erreur
+
+parseTile :: String -> Maybe Tuile
 parseTile cs = do
     (n, s1) <- prochainChar cs
     (e, s2) <- prochainChar s1
     (s, s3) <- prochainChar s2
     (o, s4)  <- prochainChar s3
     (c, _) <- prochainChar s4
-    return (Tuile n e s o c)
+    return (Tuile (charToTerrain n) (charToTerrain e) (charToTerrain s) (charToTerrain o) (Just (charToTerrain c)))
     where
         prochainChar (x:xs) | x == '-' = prochainChar xs  
-                            | otherwise = (x, xs)
+                            | otherwise = Just (x, xs)
 
-sides :: Tuile -> (Terrain -> Terrain -> Terrain -> Terrain) -- récupérer les terrains (ville ou routes) d'une tuile
-sides (Tuile n e s o c) = (n e s o c)
+sides :: Tuile -> (Terrain, Terrain, Terrain, Maybe Terrain) -- récupérer les terrains (ville ou routes) d'une tuile
+sides (Tuile n e s o c) = (n, e, s, o, c)
 
 -- rajouter une fonction pour avoir qu'un seul side ?
 
@@ -53,7 +60,7 @@ compatible Pre _ = False
 fitsAt :: Board -> Tuile -> Coordonnee -> Bool
 fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
                                             True -> False
-                                            False -> case Map.member (x, y-1) board || Map.member (x+1, y) || Map.member (x, y+1) || Map.member (x-1, y) of
+                                            False -> case Map.member (x, y-1) board || Map.member (x+1, y) board || Map.member (x, y+1) board || Map.member (x-1, y) board of
                                                         False -> False
                                                         True -> check (x, y-1) 0 board && check (x+1, y) 1 board && check (x, y+1) 2 board && check (x-1, y) 3 board
     where

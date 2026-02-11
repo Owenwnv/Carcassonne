@@ -38,7 +38,7 @@ parseTile cs = do
         prochainChar (x:xs) | x == '-' = prochainChar xs  
                             | otherwise = Just (x, xs)
 
-sides :: Tuile -> (Terrain, Terrain, Terrain, Maybe Terrain) -- récupérer les terrains (ville ou routes) d'une tuile
+sides :: Tuile -> (Terrain, Terrain, Terrain, Terrain, Maybe Terrain) -- récupérer les terrains (ville ou routes) d'une tuile
 sides (Tuile n e s o c) = (n, e, s, o, c)
 
 -- rajouter une fonction pour avoir qu'un seul side ?

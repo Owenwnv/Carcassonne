@@ -28,29 +28,19 @@ public class Board {
     }
 
     public boolean checkNeighbors(Tile tile, int x, int y) {
-
         Tile north = getTile(x, y - 1);
-        if (north != null) {
-            if (!tile.getNorth().equals(north.getSouth()))
-                return false;
-        }
-
         Tile south = getTile(x, y + 1);
-        if (south != null) {
-            if (!tile.getSouth().equals(south.getNorth()))
-                return false;
-        }
-
         Tile east = getTile(x + 1, y);
-        if (east != null) {
-            if (!tile.getEast().equals(east.getWest()))
-                return false;
-        }
-
         Tile west = getTile(x - 1, y);
-        if (west != null) {
-            if (!tile.getWest().equals(west.getEast()))
-                return false;
+
+        if (north != null && !tile.getNorth().equals(north.getSouth())) return false;
+        if (south != null && !tile.getSouth().equals(south.getNorth())) return false;
+        if (east != null && !tile.getEast().equals(east.getWest())) return false;
+        if (west != null && !tile.getWest().equals(west.getEast())) return false;
+
+        boolean hasNeighbor = (north != null || south != null || east != null || west != null);
+        if (!this.tiles.isEmpty() && !hasNeighbor) {
+            return false;
         }
 
         return true;

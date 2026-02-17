@@ -31,11 +31,17 @@ parseTile cs = do
     (n, s1) <- prochainChar cs
     (e, s2) <- prochainChar s1
     (s, s3) <- prochainChar s2
-    (o, s4)  <- prochainChar s3
-    (c, _) <- prochainChar s4
-    return (Tuile (charToTerrain n) (charToTerrain e) (charToTerrain s) (charToTerrain o) (Just (charToTerrain c)))
+    (o, s4) <- prochainChar s3
+    
+    let centreTerrain = case prochainChar s4 of
+                            Just (c, _) -> Just (charToTerrain c)
+                            Nothing -> Nothing
+                            
+    return (Tuile (charToTerrain n) (charToTerrain e) (charToTerrain s) (charToTerrain o) centreTerrain)
     where
+        prochainChar [] = Nothing
         prochainChar (x:xs) | x == '-' = prochainChar xs  
+                            | x == ':' = prochainChar xs
                             | otherwise = Just (x, xs)
 
 sides :: Tuile -> (Terrain, Terrain, Terrain, Terrain, Maybe Terrain) -- récupérer les terrains (ville ou routes) d'une tuile

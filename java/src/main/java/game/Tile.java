@@ -23,7 +23,8 @@ public class Tile {
     }
 
     public String getSide(int index) {
-        String[] parts = code.split("-");
+        String baseCode = this.code.split(":")[0]; 
+        String[] parts = baseCode.split("-");
         return parts[index];
     }
 

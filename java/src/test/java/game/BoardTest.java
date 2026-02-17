@@ -48,4 +48,12 @@ class BoardTest {
         assertTrue(board.checkNeighbors(road, 1, 0));
         board.place(road, 1, 0);
     }
+
+    @Test
+    void testDisconnectedPlacementRefused() {
+        board.place(new Tile("c-f-c-f"), 0, 0);
+
+        Tile disconnected = new Tile("r-r-r-r");
+        assertFalse(board.checkNeighbors(disconnected, 5, 5), "Une tuile sans voisin doit être refusée");
+    }
 }

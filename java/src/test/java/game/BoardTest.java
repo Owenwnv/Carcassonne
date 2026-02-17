@@ -56,4 +56,13 @@ class BoardTest {
         Tile disconnected = new Tile("r-r-r-r");
         assertFalse(board.checkNeighbors(disconnected, 5, 5), "Une tuile sans voisin doit être refusée");
     }
+
+    @Test
+    void testAbbayeParsingAndCompatibility() {
+        Tile center = new Tile("f-f-f-f:A");
+        board.place(center, 0, 0);
+        
+        Tile westTile = new Tile("r-f-r-f");
+        assertTrue(board.checkNeighbors(westTile, -1, 0), "Doit ignorer le :A lors de la vérification des bords");
+    }
 }

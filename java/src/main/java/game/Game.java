@@ -1,4 +1,4 @@
-package java.src.main.java.game;
+package game;
 
 public class Game {
 

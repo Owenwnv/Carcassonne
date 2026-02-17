@@ -18,8 +18,13 @@ public class Tile {
         return code;
     }
 
-    public boolean isBlason(){
-        return "C".equals(this.code);
+    public boolean isBlason() {
+        String baseCode = this.code.split(":")[0];
+        String[] parts = baseCode.split("-");
+        for (String part : parts) {
+            if (part.startsWith("C")) return true;
+        }
+        return false;
     }
 
     public String getSide(int index) {
@@ -53,5 +58,11 @@ public class Tile {
 
     public boolean hasAbbaye() {
         return this.code.endsWith(":A");
+    }
+
+    public  boolean compatibleSides(String a, String b) {
+        String na = a.toLowerCase().replaceAll("[0-9]", "");
+        String nb = b.toLowerCase().replaceAll("[0-9]", "");
+        return na.equals(nb);
     }
 }

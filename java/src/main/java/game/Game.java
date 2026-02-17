@@ -26,4 +26,11 @@ public class Game {
     public Player getCurrentPlayer() {
         return players.get(currentPlayerIndex);
     }
+
+    public void nextTurn() {
+        currentPlayerIndex++;
+        if(currentPlayerIndex>=players.size()){
+            currentPlayerIndex=0;
+        }
+    }
 }

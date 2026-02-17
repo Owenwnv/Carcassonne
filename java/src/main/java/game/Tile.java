@@ -45,8 +45,9 @@ public class Tile {
     }
 
     public void rotateRight() {
-        String[] p = code.split("-");
-        String newCode = p[3] + "-" + p[0] + "-" + p[1] + "-" + p[2];
-        code = newCode;
+        String baseCode = this.code.split(":")[0];
+        String suffix = this.code.contains(":") ? this.code.substring(this.code.indexOf(":")) : "";
+        String[] p = baseCode.split("-");
+        this.code = p[3] + "-" + p[0] + "-" + p[1] + "-" + p[2] + suffix;
     }
 }

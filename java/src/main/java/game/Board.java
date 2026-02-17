@@ -45,4 +45,17 @@ public class Board {
 
         return true;
     }
+
+    public void printBoard() {
+        for (int y = -3; y <= 3; y++) {
+            for (int x = -3; x <= 3; x++) {
+                Tile t = getTile(x, y);
+                if (t == null)
+                    System.out.print("[     ]");
+                else
+                    System.out.print("[" + t.getCode() + "]");
+            }
+            System.out.println();
+        }
+    }
 }

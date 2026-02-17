@@ -9,6 +9,7 @@ public class Game {
 
     public Game() {
         this.board = new Board();
+        this.players = new ArrayList<>(players);
     }
 
     public boolean play(Tile tile, int x, int y) {
@@ -16,6 +17,7 @@ public class Game {
             board.place(tile, x, y);
             return true;
         }
+        
         return false;
     }
 
@@ -32,5 +34,9 @@ public class Game {
         if(currentPlayerIndex>=players.size()){
             currentPlayerIndex=0;
         }
+    }
+    
+    public void addPlayer(Player player) {
+        players.add(player);
     }
 }

@@ -1,8 +1,11 @@
 package game;
+import java.util.List;
 
 public class Game {
 
     private Board board;
+    private List<Player> players;
+    private int currentPlayerIndex;
 
     public Game() {
         this.board = new Board();
@@ -18,5 +21,9 @@ public class Game {
 
     public Board getBoard() {
         return board;
+    }
+
+    public Player getCurrentPlayer() {
+        return players.get(currentPlayerIndex);
     }
 }

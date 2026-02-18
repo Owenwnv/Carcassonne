@@ -56,8 +56,8 @@ parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
 
 stripAbbaye :: String -> (String, Bool)
 stripAbbaye str = case reverse str of
-    ('A':':':rest) -> (reverse rest, True)
-    _              -> (str, False)
+                    ('A':':':rest) -> (reverse rest, True)
+                    _              -> (str, False)
 
 splitBords :: String -> [String]
 splitBords "" = []
@@ -66,15 +66,22 @@ splitBords (c:cs) | c == '-' = splitBords cs
 
 parseBord :: String -> Maybe Bord
 parseBord s = case parseTraverse s of
-    Just b  -> Just b
-    Nothing -> parseSimple s
+                Just b  -> Just b
+                Nothing -> parseSimple s
 
 parseSimple :: String -> Maybe Bord
 parseSimple s = do
-    (t, _, segid) <- parseZone s
-    return (BordSimple (Segment t segid))
+            (t, _, segid) <- parseZone s
+            return (BordSimple (Segment t segid))
 
-    
+parseTraverse :: String -> Maybe Bord
+parseTraverse s = do
+            (t1, reste1, id1) <- parseZone s
+            (voie,  reste2)   <- parseVoie reste1
+            (t2, _, id2)      <- parseZone reste2
+            return (BordTraverse (Segment t1 id1) voie (Segment t2 id2))
+
+
 -- rajouter une fonction pour avoir qu'un seul side ou plusieurs ?
 
 terrainCompatible :: Terrain -> Terrain -> Bool

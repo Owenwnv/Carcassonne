@@ -2,7 +2,7 @@ module GameModel where
 import Data.List (nub)
 import qualified Data.Map as Map
 
-data Terrain = Ville | VilleBlason | Route  | Pre  
+data Terrain = Ville | VilleBlason | Route  | Pre | Abbaye 
                 deriving (Show, Eq)
 
 data Tuile = Tuile
@@ -17,13 +17,14 @@ type Coordonnee = (Int, Int)
 type Board = Map.Map Coordonnee Tuile
 
 rotate :: Tuile -> Tuile
-rotate (Tuile n e s o c ) = (Tuile o n e s c)
+rotate (Tuile n e s o c ) = (Tuile o n e s c) 
 
 charToTerrain :: Char -> Terrain
 charToTerrain 'c' = Ville
 charToTerrain 'C' = VilleBlason
 charToTerrain 'r' = Route
 charToTerrain 'f' = Pre
+charToTerrain 'A' = Abbaye
 charToTerrain _ = Pre -- mettre un cas d'erreur
 
 parseTile :: String -> Maybe Tuile
@@ -107,3 +108,6 @@ legalMoves board t = aux t (getPlayableLocations board t)
     where 
         aux t1 [] = []
         aux t1 (c:cs) = (testerRotation board t1 c 3) ++ aux t1 cs -- a revoir ici pas sur
+
+
+oppose ::

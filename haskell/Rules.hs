@@ -92,6 +92,11 @@ parseZone (c:cs) = case charToTerrain c of
         _                     -> Just (t, cs, 0)
 
 
+parseVoie :: String -> Maybe (Terrain, String)
+parseVoie ('r':cs) = Just (Route, cs)
+parseVoie _        = Nothing
+
+
 -- rajouter une fonction pour avoir qu'un seul side ou plusieurs ?
 
 terrainCompatible :: Terrain -> Terrain -> Bool

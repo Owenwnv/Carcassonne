@@ -93,10 +93,10 @@ fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
     where
             check p@(c1,c2) k plateau = case Map.lookup p plateau of
                                             Just (Tuile n1 e1 s1 o1 _) -> case k of
-                                                                        0 -> compatible n s1
-                                                                        1 -> compatible e o1
-                                                                        2 -> compatible s n1
-                                                                        3 -> compatible o e1
+                                                                        0 -> compatibleBord n s1
+                                                                        1 -> compatibleBord e o1
+                                                                        2 -> compatibleBord s n1
+                                                                        3 -> compatibleBord o e1
                                                                         _ -> False
                                             Nothing -> True
 

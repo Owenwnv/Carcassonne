@@ -64,6 +64,11 @@ splitBords "" = []
 splitBords (c:cs) | c == '-' = splitBords cs
                   | otherwise = c : splitBords cs
 
+parseBord :: String -> Maybe Bord
+parseBord s = case parseTraverse s of
+    Just b  -> Just b
+    Nothing -> parseSimple s
+
 -- rajouter une fonction pour avoir qu'un seul side ou plusieurs ?
 
 terrainCompatible :: Terrain -> Terrain -> Bool

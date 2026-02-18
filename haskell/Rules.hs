@@ -4,7 +4,10 @@ import qualified Data.Map as Map
 
 type SegId = Int
 
-data Terrain = Ville | VilleBlason | Route  | Pre | Abbaye 
+data Terrain = Ville | VilleBlason | Route  | Pre
+                deriving (Show, Eq)
+
+data Centre = Abbaye
                 deriving (Show, Eq)
 
 
@@ -21,7 +24,7 @@ data Tuile = Tuile
     , est   :: Bord
     , sud   :: Bord
     , ouest :: Bord
-    , centre :: Maybe Bord
+    , centre :: Maybe Centre
     } deriving (Show, Eq)
 
 type Coordonnee = (Int, Int)
@@ -35,7 +38,6 @@ charToTerrain 'c' = Ville
 charToTerrain 'C' = VilleBlason
 charToTerrain 'r' = Route
 charToTerrain 'f' = Pre
-charToTerrain 'A' = Abbaye
 charToTerrain _ = Pre -- mettre un cas d'erreur
 
 parseTile :: String -> Maybe Tuile
@@ -72,6 +74,10 @@ terrainCompatible Route Route = True
 terrainCompatible Route _ = False
 terrainCompatible Pre Pre = True
 terrainCompatible Pre _ = False
+
+terrainBord :: Bord -> Terrain
+terrainBord (BordSimple s) = terrain s
+terrainBord (BordTraverse _ t _) = t  
 
 
 -- regarde si on peut placer une tuile a une coordonnee dans le board, ne marche pas pour le premier coup, a modifier ici ou faire un cas précis dans le main

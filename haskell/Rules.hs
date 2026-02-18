@@ -62,7 +62,7 @@ compatible Pre Pre = True
 compatible Pre _ = False
 
 
--- regarde si on peut placer une tuile a une coordonnee dans le board
+-- regarde si on peut placer une tuile a une coordonnee dans le board, ne marche pas pour le premier coup, a modifier ici ou faire un cas précis dans le main
 fitsAt :: Board -> Tuile -> Coordonnee -> Bool
 fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
                                             True -> False
@@ -102,9 +102,10 @@ getPlayableLocations board t = aux t (getEmptyLocations board)
 testerRotation :: Board -> Tuile -> Coordonnee -> Int -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee
 testerRotation board t c 0 | fitsAt board t c = [(c,t)]
                            | otherwise = []
-testerRotation board t c k | fitsAt board t1@(last (take k (iterate rotate t))) c = (c,t1) : testerRotation board t c (k-1)
+testerRotation board t c k | fitsAt board t1 c = (c,t1) : testerRotation board t c (k-1)
                            | otherwise = testerRotation board t c (k-1)
-
+    where
+        t1 = (last (take k (iterate rotate t)))
 
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
 legalMoves board t = aux t (getPlayableLocations board t)

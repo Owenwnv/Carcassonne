@@ -81,6 +81,14 @@ parseTraverse s = do
             (t2, _, id2)      <- parseZone reste2
             return (BordTraverse (Segment t1 id1) voie (Segment t2 id2))
 
+parseZone :: String -> Maybe (Terrain, String, SegId)
+parseZone [] = Nothing
+parseZone (c:cs) = case charToTerrain c of
+    Nothing -> Nothing
+    Just t  -> case cs of
+        (d:reste) | isDigit d -> Just (t, reste, digitToInt d)
+        _                     -> Just (t, cs, 0)
+
 
 -- rajouter une fonction pour avoir qu'un seul side ou plusieurs ?
 

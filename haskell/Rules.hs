@@ -77,7 +77,10 @@ terrainCompatible Pre _ = False
 
 terrainBord :: Bord -> Terrain
 terrainBord (BordSimple s) = terrain s
-terrainBord (BordTraverse _ t _) = t  
+terrainBord (BordTraverse _ t _) = t
+
+compatibleBord :: Bord -> Bord -> Bool
+compatibleBord b1 b2 = terrainCompatible (terrainBord b1) (terrainBord b2)
 
 
 -- regarde si on peut placer une tuile a une coordonnee dans le board, ne marche pas pour le premier coup, a modifier ici ou faire un cas précis dans le main

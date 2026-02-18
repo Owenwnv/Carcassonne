@@ -2,15 +2,26 @@ module GameModel where
 import Data.List (nub)
 import qualified Data.Map as Map
 
+type SegId = Int
+
 data Terrain = Ville | VilleBlason | Route  | Pre | Abbaye 
                 deriving (Show, Eq)
 
+
+data Segment = Segment
+    { terrain :: Terrain
+    , segId   :: SegId
+    } deriving (Show, Eq)
+
+data Bord = BordSimple Segment | BordTraverse Segment Terrain Segment  
+    deriving (Show, Eq)
+
 data Tuile = Tuile
-    { nord  :: Terrain
-    , est   :: Terrain
-    , sud   :: Terrain
-    , ouest :: Terrain
-    , centre :: Maybe Terrain
+    { nord  :: Bord
+    , est   :: Bord
+    , sud   :: Bord
+    , ouest :: Bord
+    , centre :: Maybe Bord
     } deriving (Show, Eq)
 
 type Coordonnee = (Int, Int)
@@ -97,7 +108,7 @@ getPlayableLocations :: Board -> Tuile -> [Coordonnee]
 getPlayableLocations board t = aux t (getEmptyLocations board)
     where
         aux t1 [] = []
-        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c || fitsAt board (rotate(rotate (rotate (rotate t1)))) c = c : aux t1 cs
+        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c || fitsAt board (rotate (rotate (rotate t1))) c = c : aux t1 cs
                                              | otherwise = aux t1 cs
 
 testerRotation :: Board -> Tuile -> Coordonnee -> Int -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee

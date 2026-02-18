@@ -58,10 +58,10 @@ parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
 
 stripAbbaye :: String -> (String, Bool)
 stripAbbaye str = case reverse str of
-                    ('A':':':rest) -> (reverse rest, True)
-                    _              -> (str, False)
+                    ('A':':':rest) -> (reverse rest, Just Abbaye)
+                    _              -> (str, Nothing)
 
-splitBords :: String -> [String] -- a corriger
+splitBords :: String -> [String] -- a corriger, utiliser une fonction aux
 splitBords "" = []
 splitBords (c:cs) | c == '-' = splitBords cs
                   | otherwise = c : splitBords cs

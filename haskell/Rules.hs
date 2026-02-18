@@ -69,6 +69,12 @@ parseBord s = case parseTraverse s of
     Just b  -> Just b
     Nothing -> parseSimple s
 
+parseSimple :: String -> Maybe Bord
+parseSimple s = do
+    (t, _, segid) <- parseZone s
+    return (BordSimple (Segment t segid))
+
+    
 -- rajouter une fonction pour avoir qu'un seul side ou plusieurs ?
 
 terrainCompatible :: Terrain -> Terrain -> Bool
@@ -138,4 +144,5 @@ legalMoves board t = aux t (getPlayableLocations board t)
         aux t1 (c:cs) = (testerRotation board t1 c 3) ++ aux t1 cs -- a revoir ici pas sur
 
 
-oppose ::
+--oppose ::
+

@@ -1,15 +1,17 @@
 package game;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Game {
 
     private Board board;
     private List<Player> players;
     private int currentPlayerIndex;
+    private Deck deck;
 
     public Game() {
         this.board = new Board();
-        this.players = new ArrayList<>(players);
+        this.players = new ArrayList<>();
         this.deck = new Deck();
     }
 
@@ -44,4 +46,5 @@ public class Game {
     public boolean isOver() {
         return deck.isEmpty();
     }
+    
 }

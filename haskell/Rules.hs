@@ -41,22 +41,28 @@ charToTerrain 'f' = Pre
 charToTerrain _ = Pre -- mettre un cas d'erreur
 
 parseTile :: String -> Maybe Tuile
-parseTile cs = do
-    (n, s1) <- prochainChar cs
-    (e, s2) <- prochainChar s1
-    (s, s3) <- prochainChar s2
-    (o, s4) <- prochainChar s3
-    
-    let centreTerrain = case prochainChar s4 of
-                            Just (c, _) -> Just (charToTerrain c)
-                            Nothing -> Nothing
-                            
-    return (Tuile (charToTerrain n) (charToTerrain e) (charToTerrain s) (charToTerrain o) centreTerrain)
-    where
-        prochainChar [] = Nothing
-        prochainChar (x:xs) | x == '-' = prochainChar xs  
-                            | x == ':' = prochainChar xs
-                            | otherwise = Just (x, xs)
+parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
+                    bords = splitBords tile
+
+                in case bords of
+                    [n, e, s, o] -> do
+                        bn <- parseBord n
+                        be <- parseBord e
+                        bs <- parseBord s
+                        bo <- parseBord o
+
+                        return (Tuile bn be bs bo hasAbbaye)
+                    _ -> Nothing
+
+stripAbbaye :: String -> (String, Bool)
+stripAbbaye str = case reverse str of
+    ('A':':':rest) -> (reverse rest, True)
+    _              -> (str, False)
+
+splitBords :: String -> [String]
+splitBords "" = []
+splitBords (c:cs) | c == '-' = splitBords cs
+                  | otherwise = c : splitBords cs
 
 -- rajouter une fonction pour avoir qu'un seul side ou plusieurs ?
 

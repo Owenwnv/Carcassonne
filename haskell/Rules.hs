@@ -61,17 +61,17 @@ sides (Tuile n e s o c) = (n, e, s, o, c)
 
 -- rajouter une fonction pour avoir qu'un seul side ?
 
-compatible :: Terrain -> Terrain -> Bool
-compatible Ville Ville = True
-compatible Ville VilleBlason = True
-compatible Ville _ = False
-compatible VilleBlason VilleBlason = True
-compatible VilleBlason Ville = True
-compatible VilleBlason _ = False
-compatible Route Route = True
-compatible Route _ = False
-compatible Pre Pre = True
-compatible Pre _ = False
+terrainCompatible :: Terrain -> Terrain -> Bool
+terrainCompatible Ville Ville = True
+terrainCompatible Ville VilleBlason = True
+terrainCompatible Ville _ = False
+terrainCompatible VilleBlason VilleBlason = True
+terrainCompatible VilleBlason Ville = True
+terrainCompatible VilleBlason _ = False
+terrainCompatible Route Route = True
+terrainCompatible Route _ = False
+terrainCompatible Pre Pre = True
+terrainCompatible Pre _ = False
 
 
 -- regarde si on peut placer une tuile a une coordonnee dans le board, ne marche pas pour le premier coup, a modifier ici ou faire un cas précis dans le main

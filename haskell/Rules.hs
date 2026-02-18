@@ -35,12 +35,12 @@ type Board = Map.Map Coordonnee Tuile
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c) 
 
-charToTerrain :: Char -> Terrain
-charToTerrain 'c' = Ville
-charToTerrain 'C' = VilleBlason
-charToTerrain 'r' = Route
-charToTerrain 'f' = Pre
-charToTerrain _ = Pre -- mettre un cas d'erreur
+charToTerrain :: Char -> Maybe Terrain
+charToTerrain 'c' = Just Ville
+charToTerrain 'C' = Just VilleBlason
+charToTerrain 'r' = Just Route
+charToTerrain 'f' = Just Pre
+charToTerrain _ = Nothing
 
 parseTile :: String -> Maybe Tuile
 parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
@@ -61,7 +61,7 @@ stripAbbaye str = case reverse str of
                     ('A':':':rest) -> (reverse rest, True)
                     _              -> (str, False)
 
-splitBords :: String -> [String]
+splitBords :: String -> [String] -- a corriger
 splitBords "" = []
 splitBords (c:cs) | c == '-' = splitBords cs
                   | otherwise = c : splitBords cs

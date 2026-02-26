@@ -58,4 +58,18 @@ class TileTest {
         
         assertTrue(tile.compatibleSides("c1", "c2"), "Les segments numérotés d'un même terrain doivent être compatibles");
     }
+
+    @Test
+    void testTileMeepleManagement() {
+        Tile tile = new Tile("c-f-c-f");
+        
+        assertFalse(tile.hasMeeple(), "La tuile ne doit pas avoir de meeple au départ");
+        
+        assertTrue(tile.placeMeeple("Owen", 1), "Le placement du meeple doit réussir");
+        assertTrue(tile.hasMeeple());
+        assertEquals("Owen", tile.getMeepleOwner());
+        assertEquals(1, tile.getMeepleZone());
+        
+        assertFalse(tile.placeMeeple("Wassim", 2), "Ne doit pas pouvoir placer un deuxième meeple sur la même tuile");
+    }
 }

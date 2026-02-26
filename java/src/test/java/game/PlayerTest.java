@@ -13,4 +13,23 @@ class PlayerTest {
         assertEquals(0, player.getScore(), "Le score initial doit être 0");
         assertTrue(player.hasMeeple(), "Le joueur devrait avoir des meeples au début");
     }
+
+    @Test
+    void testMeeplePlacementAndReturn() {
+        Player player = new Player("Abderazak");
+        
+        player.placeMeeple();
+        assertEquals(6, player.getMeeples(), "Le nombre de meeples doit diminuer après un placement");
+        
+        for (int i = 0; i < 6; i++) {
+            player.placeMeeple();
+        }
+        
+        assertEquals(0, player.getMeeples());
+        assertFalse(player.hasMeeple(), "Le joueur ne devrait plus avoir de meeples");
+        
+        player.returnMeeple();
+        assertEquals(1, player.getMeeples(), "Le joueur devrait avoir récupéré 1 meeple");
+        assertTrue(player.hasMeeple());
+    }
 }

@@ -32,6 +32,15 @@ data Tuile = Tuile
 type Coordonnee = (Int, Int)
 type Board = Map.Map Coordonnee Tuile
 
+type PlayerId = String
+
+data GameState = GameState
+    { board       :: Board
+    , deck        :: [Tuile]
+    , players     :: [PlayerId]
+    , turnIndex   :: Int
+    } deriving (Show)
+
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c) 
 

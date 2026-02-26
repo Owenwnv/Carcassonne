@@ -41,6 +41,14 @@ data GameState = GameState
     , turnIndex   :: Int
     } deriving (Show)
 
+initGame :: [Tuile] -> [PlayerId] -> GameState
+initGame tuiles joueurs = GameState
+    { board = Map.empty
+    , deck = tuiles
+    , players = joueurs
+    , turnIndex = 0
+    }
+
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c) 
 

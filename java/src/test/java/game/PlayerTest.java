@@ -32,4 +32,14 @@ class PlayerTest {
         assertEquals(1, player.getMeeples(), "Le joueur devrait avoir récupéré 1 meeple");
         assertTrue(player.hasMeeple());
     }
+
+    @Test
+    void testAddScore() {
+        Player player = new Player("Owen");
+        player.addScore(5);
+        assertEquals(5, player.getScore());
+        
+        player.addScore(9);
+        assertEquals(14, player.getScore(), "Le score doit s'additionner correctement");
+    }
 }

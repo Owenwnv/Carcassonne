@@ -49,6 +49,12 @@ initGame tuiles joueurs = GameState
     , turnIndex = 0
     }
 
+-- fonction qui calcule le tour suivant
+nextTurn :: GameState -> GameState
+nextTurn state = state 
+    { turnIndex = (turnIndex state + 1) `mod` length (players state)
+    }
+
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c) 
 

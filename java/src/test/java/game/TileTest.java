@@ -45,4 +45,17 @@ class TileTest {
         Tile tileWithoutAbbaye = new Tile("c-f-c-f");
         assertFalse(tileWithoutAbbaye.hasAbbaye(), "Ne doit pas détecter d'abbaye s'il n'y a pas le suffixe");
     }
+
+    @Test
+    void testCompatibleSides() {
+        Tile tile = new Tile("c-f-c-f");
+        
+        assertTrue(tile.compatibleSides("c", "c"));
+        
+        assertTrue(tile.compatibleSides("c", "C"), "Une ville simple (c) doit être compatible avec une ville blason (C)");
+        
+        assertFalse(tile.compatibleSides("c", "r"), "Une ville (c) n'est pas compatible avec une route (r)");
+        
+        assertTrue(tile.compatibleSides("c1", "c2"), "Les segments numérotés d'un même terrain doivent être compatibles");
+    }
 }

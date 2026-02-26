@@ -5,6 +5,9 @@ public class Tile {
     private String code; // ex: "c-f-c-f"
                          // c = city | f = field | r = road | a = abbaye
 
+    private String meepleOwnerId = null; // null si pas de meeple
+    private int meepleZone = -1; // 0 = north | 1 = east | 2 = south | 3 = west | 4 = center (abbaye)
+
     public Tile(String code) {
         this.code = code;
     }
@@ -64,5 +67,26 @@ public class Tile {
         String na = a.toLowerCase().replaceAll("[0-9]", "");
         String nb = b.toLowerCase().replaceAll("[0-9]", "");
         return na.equals(nb);
+    }
+
+    public boolean hasMeeple() {
+        return this.meepleOwnerId != null;
+    }
+
+    public boolean placeMeeple(String playerId, int zone) {
+        if (hasMeeple()){
+            return false;
+        }
+        this.meepleOwnerId = playerId;
+        this.meepleZone = zone;
+        return true;
+    }
+
+    public String getMeepleOwner() {
+        return this.meepleOwnerId;
+    }
+
+    public int getMeepleZone() {
+        return this.meepleZone;
     }
 }

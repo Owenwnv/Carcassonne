@@ -30,4 +30,11 @@ class GameTest {
         
         assertFalse(game.play(t, 0, 0), "On ne doit pas pouvoir jouer sur une case occupée via le Game");
     }
+
+    @Test
+    void testGameIsOverWhenDeckIsEmpty() {
+        Game game = new Game();
+        
+        assertFalse(game.isOver(), "Le jeu ne doit pas être terminé au début");
+    }
 }

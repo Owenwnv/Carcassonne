@@ -36,4 +36,13 @@ class TileTest {
         Tile tileNo = new Tile("c-f-c-f");
         assertFalse(tileNo.isBlason());
     }
+
+    @Test
+    void testHasAbbaye() {
+        Tile tileWithAbbaye = new Tile("f-f-f-f:A");
+        assertTrue(tileWithAbbaye.hasAbbaye(), "Doit détecter l'abbaye avec le suffixe :A");
+
+        Tile tileWithoutAbbaye = new Tile("c-f-c-f");
+        assertFalse(tileWithoutAbbaye.hasAbbaye(), "Ne doit pas détecter d'abbaye s'il n'y a pas le suffixe");
+    }
 }

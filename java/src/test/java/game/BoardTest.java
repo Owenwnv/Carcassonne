@@ -65,4 +65,19 @@ class BoardTest {
         Tile westTile = new Tile("r-f-r-f");
         assertTrue(board.checkNeighbors(westTile, -1, 0), "Doit ignorer le :A lors de la vérification des bords");
     }
+
+    @Test
+    void testMultipleNeighborsCompatibility() {
+        Tile westTile = new Tile("f-r-f-f"); 
+        board.place(westTile, 0, 0);
+
+        Tile eastTile = new Tile("f-f-f-r");
+        board.place(eastTile, 2, 0);
+        
+        Tile validMiddleTile = new Tile("c-r-c-r");
+        assertTrue(board.checkNeighbors(validMiddleTile, 1, 0), "Doit accepter une tuile compatible des deux côtés");
+
+        Tile invalidMiddleTile = new Tile("c-f-c-r");
+        assertFalse(board.checkNeighbors(invalidMiddleTile, 1, 0), "Doit refuser si au moins UN des voisins est incompatible");
+    }
 }

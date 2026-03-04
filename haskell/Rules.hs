@@ -6,6 +6,8 @@ import Data.Char (isDigit, digitToInt)
 
 type SegId = Int
 
+type Meeple = (PlayerId, Coordonnee, SegId)
+
 data Terrain = Ville | VilleBlason | Route  | Pre
                 deriving (Show, Eq)
 
@@ -188,5 +190,5 @@ legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple 
 legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
 
 
---oppose ::
+oppose ::
 

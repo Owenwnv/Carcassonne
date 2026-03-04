@@ -185,10 +185,7 @@ testerRotation :: Board -> Tuile -> Coordonnee -> [(Coordonnee, Tuile)] -- on te
 testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt board t1 c ]
 
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
-legalMoves board t = aux t (getPlayableLocations board t)
-    where 
-        aux t1 [] = []
-        aux t1 (c:cs) = (testerRotation board t1 c 3) ++ aux t1 cs -- a revoir ici pas sur
+legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
 
 
 --oppose ::

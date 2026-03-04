@@ -1,6 +1,7 @@
 package game;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import game.util.Direction;
@@ -29,22 +30,23 @@ public class Board {
     }
 
     public boolean checkNeighbors(Tile tile, int x, int y) {
-        Tile north = getTile(x, y - 1);
-        Tile south = getTile(x, y + 1);
-        Tile east = getTile(x + 1, y);
-        Tile west = getTile(x - 1, y);
+        if (tiles.containsKey(new Position(x, y))) return false;
 
-        if (north != null && !tile.getNorth().equals(north.getSouth())) return false;
-        if (south != null && !tile.getSouth().equals(south.getNorth())) return false;
-        if (east != null && !tile.getEast().equals(east.getWest())) return false;
-        if (west != null && !tile.getWest().equals(west.getEast())) return false;
+        boolean hasNeighbor = false;
 
-        boolean hasNeighbor = (north != null || south != null || east != null || west != null);
-        if (!this.tiles.isEmpty() && !hasNeighbor) {
-            return false;
+        for (Direction dir : Direction.values()) {
+            Position neighborPos = getNeighborPosition(x, y, dir);
+            Tile neighbor = tiles.get(neighborPos);
+
+            if (neighbor != null) {
+                hasNeighbor = true;
+                List<String> mySide = tile.getSegmentsOnSide(dir);
+                List<String> theirSide = neighbor.getSegmentsOnSide(dir.opposite());
+                if (!tile.compatibleSides(mySide, theirSide)) return false;
+            }
         }
 
-        return true;
+        return tiles.isEmpty() || hasNeighbor;
     }
 
     public void printBoard() {
@@ -65,6 +67,7 @@ public class Board {
             case SOUTH: return new Position(x, y - 1);
             case EAST:  return new Position(x + 1, y);
             case WEST:  return new Position(x - 1, y);
+            default: return null;
         }
     }
 }

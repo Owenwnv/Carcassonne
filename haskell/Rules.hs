@@ -6,8 +6,6 @@ import Data.Char (isDigit, digitToInt)
 
 type SegId = Int
 
-type Meeple = (PlayerId, Coordonnee, SegId)
-
 data Terrain = Ville | VilleBlason | Route  | Pre
                 deriving (Show, Eq)
 
@@ -36,11 +34,14 @@ type Board = Map.Map Coordonnee Tuile
 
 type PlayerId = String
 
+type Meeple = (PlayerId, Coordonnee, SegId)
+
 data GameState = GameState
     { board       :: Board
     , deck        :: [Tuile]
     , players     :: [PlayerId]
     , turnIndex   :: Int
+    , meeples :: [Meeple]
     } deriving (Show)
 
 initGame :: [Tuile] -> [PlayerId] -> GameState

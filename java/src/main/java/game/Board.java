@@ -3,6 +3,7 @@ package game;
 import java.util.HashMap;
 import java.util.Map;
 
+import game.util.Direction;
 import game.util.Position;
 
 public class Board {
@@ -56,6 +57,14 @@ public class Board {
                     System.out.print("[" + t.getCode() + "]");
             }
             System.out.println();
+        }
+    }
+    private Position getNeighborPosition(int x, int y, Direction dir) {
+        switch (dir) {
+            case NORTH: return new Position(x, y + 1);
+            case SOUTH: return new Position(x, y - 1);
+            case EAST:  return new Position(x + 1, y);
+            case WEST:  return new Position(x - 1, y);
         }
     }
 }

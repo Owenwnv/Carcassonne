@@ -1,5 +1,6 @@
 package game;
 
+import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,22 +32,26 @@ public class Board {
 
     public boolean checkNeighbors(Tile tile, int x, int y) {
         if (tiles.containsKey(new Position(x, y))) return false;
+        return hasValidNeighbors(tile, x, y);
+    }
 
+    private boolean hasValidNeighbors(Tile tile, int x, int y) {
         boolean hasNeighbor = false;
-
         for (Direction dir : Direction.values()) {
-            Position neighborPos = getNeighborPosition(x, y, dir);
-            Tile neighbor = tiles.get(neighborPos);
-
+            Tile neighbor = tiles.get(getNeighborPosition(x, y, dir));
             if (neighbor != null) {
                 hasNeighbor = true;
-                List<String> mySide = tile.getSegmentsOnSide(dir);
-                List<String> theirSide = neighbor.getSegmentsOnSide(dir.opposite());
-                if (!tile.compatibleSides(mySide, theirSide)) return false;
+                if (!compatibleWithNeighbor(tile, neighbor, dir)) return false;
             }
         }
-
         return tiles.isEmpty() || hasNeighbor;
+    }
+
+    private boolean compatibleWithNeighbor(Tile tile, Tile neighbor, Direction dir) {
+        return tile.compatibleSides(
+                tile.getSegmentsOnSide(dir),
+                neighbor.getSegmentsOnSide(dir.opposite())
+        );
     }
 
     public void printBoard() {
@@ -62,12 +67,13 @@ public class Board {
         }
     }
     private Position getNeighborPosition(int x, int y, Direction dir) {
+        Position position = new Position(0,0);
         switch (dir) {
-            case NORTH: return new Position(x, y + 1);
-            case SOUTH: return new Position(x, y - 1);
-            case EAST:  return new Position(x + 1, y);
-            case WEST:  return new Position(x - 1, y);
-            default: return null;
+            case NORTH: position.setPosition(x,y+1);
+            case SOUTH: position.setPosition(x, y - 1);
+            case EAST:  position.setPosition(x + 1, y);
+            case WEST:  position.setPosition(x - 1, y);
+            default: return position;
         }
     }
 }

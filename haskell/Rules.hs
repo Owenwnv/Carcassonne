@@ -52,15 +52,18 @@ initGame tuiles joueurs = GameState
     , turnIndex = 0
     }
 
-placeTile :: GameState -> Tuile -> Coordonnee -> Maybe GameState
-placeTile gs t c | fitsAt (board gs) t c = Just gs { board = Map.insert c t (board gs) }
-                 | otherwise = Nothing
-
 -- fonction qui calcule le tour suivant
 nextTurn :: GameState -> GameState
 nextTurn state = state 
     { turnIndex = (turnIndex state + 1) `mod` length (players state)
     }
+
+placeTile :: GameState -> Tuile -> Coordonnee -> Maybe GameState
+placeTile gs t c | fitsAt (board gs) t c = Just (nextTurn gs)
+        { board = Map.insert c t (board gs)
+        , deck  = filter (/= t) (deck gs)
+        }
+    | otherwise = Nothing
 
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c) 

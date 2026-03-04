@@ -28,6 +28,13 @@ public class Position {
         return x == p.x && y == p.y;
     }
 
+    public void setPosition(int x,int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+
+
     @Override
     public int hashCode() {
         return Objects.hash(x, y);

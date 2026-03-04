@@ -34,11 +34,14 @@ type Board = Map.Map Coordonnee Tuile
 
 type PlayerId = String
 
+type Meeple = (PlayerId, Coordonnee, SegId)
+
 data GameState = GameState
     { board       :: Board
     , deck        :: [Tuile]
     , players     :: [PlayerId]
     , turnIndex   :: Int
+    , meeples :: [Meeple]
     } deriving (Show)
 
 initGame :: [Tuile] -> [PlayerId] -> GameState
@@ -54,6 +57,13 @@ nextTurn :: GameState -> GameState
 nextTurn state = state 
     { turnIndex = (turnIndex state + 1) `mod` length (players state)
     }
+
+placeTile :: GameState -> Tuile -> Coordonnee -> Maybe GameState
+placeTile gs t c | fitsAt (board gs) t c = Just (nextTurn gs)
+        { board = Map.insert c t (board gs)
+        , deck  = filter (/= t) (deck gs)
+        }
+    | otherwise = Nothing
 
 rotate :: Tuile -> Tuile
 rotate (Tuile n e s o c ) = (Tuile o n e s c) 
@@ -79,15 +89,17 @@ parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
                         return (Tuile bn be bs bo hasAbbaye)
                     _ -> Nothing
 
-stripAbbaye :: String -> (String, Bool)
+stripAbbaye :: String -> (String, Maybe Centre)
 stripAbbaye str = case reverse str of
                     ('A':':':rest) -> (reverse rest, Just Abbaye)
                     _              -> (str, Nothing)
 
 splitBords :: String -> [String] -- a corriger, utiliser une fonction aux
 splitBords "" = []
-splitBords (c:cs) | c == '-' = splitBords cs
-                  | otherwise = c : splitBords cs
+splitBords s  = let (mot, reste) = break (== '-') s
+                in mot : case reste of
+                    []     -> []
+                    (_:rs) -> splitBords rs
 
 parseBord :: String -> Maybe Bord
 parseBord s = case parseTraverse s of
@@ -176,18 +188,15 @@ getPlayableLocations :: Board -> Tuile -> [Coordonnee]
 getPlayableLocations board t = aux t (getEmptyLocations board)
     where
         aux t1 [] = []
-        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c || fitsAt board (rotate (rotate (rotate t1))) c = c : aux t1 cs
+        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c = c : aux t1 cs -- ici on ne fait pas la dernière rotation pour le centre
                                              | otherwise = aux t1 cs
 
-testerRotation :: Board -> Tuile -> Coordonnee -> Int -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee
-testerRotation board t c 0 = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt board t1 c ]
+testerRotation :: Board -> Tuile -> Coordonnee -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee
+testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt board t1 c ]
 
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
-legalMoves board t = aux t (getPlayableLocations board t)
-    where 
-        aux t1 [] = []
-        aux t1 (c:cs) = (testerRotation board t1 c 3) ++ aux t1 cs -- a revoir ici pas sur
+legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
 
 
---oppose ::
+oppose ::
 

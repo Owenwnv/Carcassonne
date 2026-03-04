@@ -86,8 +86,10 @@ stripAbbaye str = case reverse str of
 
 splitBords :: String -> [String] -- a corriger, utiliser une fonction aux
 splitBords "" = []
-splitBords (c:cs) | c == '-' = splitBords cs
-                  | otherwise = c : splitBords cs
+splitBords s  = let (mot, reste) = break (== '-') s
+                in mot : case reste of
+                    []     -> []
+                    (_:rs) -> splitBords rs
 
 parseBord :: String -> Maybe Bord
 parseBord s = case parseTraverse s of
@@ -176,11 +178,11 @@ getPlayableLocations :: Board -> Tuile -> [Coordonnee]
 getPlayableLocations board t = aux t (getEmptyLocations board)
     where
         aux t1 [] = []
-        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c || fitsAt board (rotate (rotate (rotate t1))) c = c : aux t1 cs
+        aux t1 (c:cs) | fitsAt board t1 c || fitsAt board (rotate t1) c || fitsAt board (rotate (rotate t1)) c || fitsAt board (rotate (rotate (rotate t1))) c = c : aux t1 cs -- ici on ne fait pas la dernière rotation pour le centre
                                              | otherwise = aux t1 cs
 
-testerRotation :: Board -> Tuile -> Coordonnee -> Int -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee
-testerRotation board t c 0 = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt board t1 c ]
+testerRotation :: Board -> Tuile -> Coordonnee -> [(Coordonnee, Tuile)] -- on teste tte les rotation d'une tuile pour savoir si on peut la placer a cet coordonnee
+testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt board t1 c ]
 
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
 legalMoves board t = aux t (getPlayableLocations board t)

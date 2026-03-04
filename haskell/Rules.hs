@@ -79,7 +79,7 @@ parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
                         return (Tuile bn be bs bo hasAbbaye)
                     _ -> Nothing
 
-stripAbbaye :: String -> (String, Bool)
+stripAbbaye :: String -> (String, Maybe Centre)
 stripAbbaye str = case reverse str of
                     ('A':':':rest) -> (reverse rest, Just Abbaye)
                     _              -> (str, Nothing)

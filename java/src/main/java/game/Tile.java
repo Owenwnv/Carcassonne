@@ -1,5 +1,10 @@
 package game;
 
+import game.util.Direction;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Tile {
 
     private String code; // ex: "c-f-c-f"
@@ -63,10 +68,15 @@ public class Tile {
         return this.code.endsWith(":A");
     }
 
-    public  boolean compatibleSides(String a, String b) {
-        String na = a.toLowerCase().replaceAll("[0-9]", "");
-        String nb = b.toLowerCase().replaceAll("[0-9]", "");
-        return na.equals(nb);
+    public boolean compatibleSides(List<String> sideA, List<String> sideB) {
+        if (sideA.size() != sideB.size()) return false;
+        int n = sideA.size();
+        for (int i = 0; i < n; i++) {
+            String a = sideA.get(i).toLowerCase().replaceAll("[0-9]", "");
+            String b = sideB.get(n - 1 - i).toLowerCase().replaceAll("[0-9]", "");
+            if (!a.equals(b)) return false;
+        }
+        return true;
     }
 
     public boolean hasMeeple() {
@@ -89,4 +99,23 @@ public class Tile {
     public int getMeepleZone() {
         return this.meepleZone;
     }
+
+    public List<String> getSegmentsOnSide(Direction dir) {
+        String border = getSide(dir.index());
+        List<String> segments = new ArrayList<>();
+        int i = 0;
+        while (i < border.length()) {
+            StringBuilder seg = new StringBuilder();
+            seg.append(border.charAt(i++));
+            if (i < border.length() && Character.isDigit(border.charAt(i))) {
+                seg.append(border.charAt(i++));
+            }
+            segments.add(seg.toString());
+        }
+        return segments;
+    }
+    public String getSide(Direction dir) {
+        return getSide(dir.index());
+    }
+
 }

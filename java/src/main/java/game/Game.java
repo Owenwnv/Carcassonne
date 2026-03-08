@@ -16,11 +16,10 @@ public class Game {
     }
 
     public boolean play(Tile tile, int x, int y) {
-        if (board.canPlace(tile, x, y)) {
+        if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
             board.place(tile, x, y);
             return true;
         }
-        
         return false;
     }
 

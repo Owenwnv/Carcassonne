@@ -23,6 +23,15 @@ public class Game {
         }
     }
 
+    public Tile drawTileForCurrentPlayer() {
+        if (deck.isEmpty() || players.isEmpty()) {
+            return null;
+        }
+        Tile drawn = deck.draw();
+        getCurrentPlayer().setDrawnTile(drawn);
+        return drawn;
+    }
+
     public boolean play(Tile tile, int x, int y, boolean wantToPlaceMeeple, int zoneIndex) {
         if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
             if (wantToPlaceMeeple) {

@@ -15,8 +15,17 @@ public class Game {
         this.deck = new Deck();
     }
 
-    public boolean play(Tile tile, int x, int y) {
+    public boolean play(Tile tile, int x, int y, boolean wantToPlaceMeeple, int zoneIndex) {
         if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
+            if (wantToPlaceMeeple) {
+                Player currentPlayer = getCurrentPlayer();
+                if (currentPlayer.hasMeeple()) {
+                    currentPlayer.placeMeeple();
+                    tile.placeMeeple(currentPlayer.getName(), zoneIndex);
+                } else {
+                    return false;
+                }
+            }
             board.place(tile, x, y);
             return true;
         }

@@ -66,14 +66,14 @@ public class Board {
             System.out.println();
         }
     }
+    
     private Position getNeighborPosition(int x, int y, Direction dir) {
-        Position position = new Position(0,0);
         switch (dir) {
-            case NORTH: position.setPosition(x,y+1);
-            case SOUTH: position.setPosition(x, y - 1);
-            case EAST:  position.setPosition(x + 1, y);
-            case WEST:  position.setPosition(x - 1, y);
-            default: return position;
+            case NORTH: return new Position(x, y - 1);
+            case SOUTH: return new Position(x, y + 1);
+            case EAST:  return new Position(x + 1, y);
+            case WEST:  return new Position(x - 1, y);
+            default: return new Position(x, y);
         }
     }
 }

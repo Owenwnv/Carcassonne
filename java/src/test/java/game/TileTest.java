@@ -50,14 +50,10 @@ class TileTest {
     @Test
     void testCompatibleSides() {
         Tile tile = new Tile("c-f-c-f");
-        
-        assertTrue(tile.compatibleSides("c", "c"));
-        
-        assertTrue(tile.compatibleSides("c", "C"), "Une ville simple (c) doit être compatible avec une ville blason (C)");
-        
-        assertFalse(tile.compatibleSides("c", "r"), "Une ville (c) n'est pas compatible avec une route (r)");
-        
-        assertTrue(tile.compatibleSides("c1", "c2"), "Les segments numérotés d'un même terrain doivent être compatibles");
+        assertTrue(tile.compatibleSides(List.of("c"), List.of("c")));
+        assertTrue(tile.compatibleSides(List.of("c"), List.of("C")));
+        assertFalse(tile.compatibleSides(List.of("c"), List.of("r")));
+        assertTrue(tile.compatibleSides(List.of("c1"), List.of("c2")));
     }
 
     @Test

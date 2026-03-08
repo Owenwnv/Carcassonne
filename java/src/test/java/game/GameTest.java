@@ -26,9 +26,8 @@ class GameTest {
         Game game = new Game();
         Tile t = new Tile("c-c-c-c");
         
-        assertTrue(game.play(t, 0, 0), "Le placement de la première tuile doit réussir");
-        
-        assertFalse(game.play(t, 0, 0), "On ne doit pas pouvoir jouer sur une case occupée via le Game");
+        assertTrue(game.play(t, 0, 0, false, -1));
+        assertFalse(game.play(t, 0, 0, false, -1));
     }
 
     @Test

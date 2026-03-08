@@ -1,17 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: game.TileTest
 -------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.005 s <<< FAILURE! -- in game.TileTest
-game.TileTest.testCompatibleSides -- Time elapsed: 0.001 s <<< ERROR!
-java.lang.Error: 
-Unresolved compilation problems: 
-	The method compatibleSides(List<String>, List<String>) in the type Tile is not applicable for the arguments (String, String)
-	The method compatibleSides(List<String>, List<String>) in the type Tile is not applicable for the arguments (String, String)
-	The method compatibleSides(List<String>, List<String>) in the type Tile is not applicable for the arguments (String, String)
-	The method compatibleSides(List<String>, List<String>) in the type Tile is not applicable for the arguments (String, String)
-
-	at game.TileTest.testCompatibleSides(TileTest.java:54)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in game.TileTest

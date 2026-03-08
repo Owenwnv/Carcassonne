@@ -15,6 +15,14 @@ public class Game {
         this.deck = new Deck();
     }
 
+    public void startGame() {
+        if (!deck.isEmpty()) {
+            Tile startTile = deck.draw();
+            board.place(startTile, 0, 0);
+            currentPlayerIndex = 0;
+        }
+    }
+
     public boolean play(Tile tile, int x, int y, boolean wantToPlaceMeeple, int zoneIndex) {
         if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
             if (wantToPlaceMeeple) {

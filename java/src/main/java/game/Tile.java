@@ -118,4 +118,15 @@ public class Tile {
         return getSide(dir.index());
     }
 
+    public String[] visual() {
+        String n = getNorth();
+        String s = getSouth();
+        String e = getEast();
+        String w = getWest();
+        return new String[]{
+            "  " + n + "  ",
+            w + "   " + e,
+            "  " + s + "  "
+        };
+    }
 }

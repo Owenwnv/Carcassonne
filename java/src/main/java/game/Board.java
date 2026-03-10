@@ -76,4 +76,11 @@ public class Board {
             default: return new Position(x, y);
         }
     }
+    public void printVisualBoard(int size) {
+        for (int y = size; y >= -size; y--) {
+            String line1 = "";
+            String line2 = "";
+            String line3 = "";
+        }
+    }
 }

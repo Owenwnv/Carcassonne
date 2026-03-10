@@ -26,5 +26,14 @@ public class Message {
     public List<String> getParams() {
         return params;
     }
-
+    // penser a gerer le rang pour les blames
+    public static Message parse(String raw) {
+        String[] words = raw.trim().split("\\s+");
+        if (words.length < 2) return null;
+        return new Message(
+                words[0],
+                words[1],
+                Arrays.asList(words).subList(2, words.length)
+        );
+    }
 }

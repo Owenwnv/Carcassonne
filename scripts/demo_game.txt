@@ -1,0 +1,11 @@
+ref ENTERS
+p1 ENTERS
+p2 ENTERS
+
+ref ELECTS player p1 p2
+
+ref OFFERS c-f-c-f p1
+p1 PLACES c-f-c-f 0:0 none
+
+ref OFFERS f-r-f-r p2
+p2 PLACES f-r-f-r 1:0 none

@@ -10,6 +10,6 @@ public class DemoGame {
         board.place(t1,0,0);
         board.place(t2,1,0);
 
-        board.printVisualBoard(2);
+        board.printGridBoard(1);
     }
 }

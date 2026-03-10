@@ -1,6 +1,5 @@
 package game;
 
-import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,13 +16,11 @@ public class Board {
     }
 
     public boolean canPlace(Tile tile, int x, int y) {
-        Position pos = new Position(x, y);
-        return !tiles.containsKey(pos);
+        return !tiles.containsKey(new Position(x, y));
     }
 
     public void place(Tile tile, int x, int y) {
-        Position pos = new Position(x, y);
-        tiles.put(pos, tile);
+        tiles.put(new Position(x, y), tile);
     }
 
     public Tile getTile(int x, int y) {
@@ -38,7 +35,7 @@ public class Board {
     private boolean hasValidNeighbors(Tile tile, int x, int y) {
         boolean hasNeighbor = false;
         for (Direction dir : Direction.values()) {
-            Tile neighbor = tiles.get(getNeighborPosition(x, y, dir));
+            Tile neighbor = tiles.get(dir.offset(x, y));
             if (neighbor != null) {
                 hasNeighbor = true;
                 if (!compatibleWithNeighbor(tile, neighbor, dir)) return false;
@@ -76,6 +73,7 @@ public class Board {
             default: return new Position(x, y);
         }
     }
+    // a supprimer en introduisant l'interface graphique
     public void printGridBoard(int size) {
         for (int y = size; y >= -size; y--) {
             for (int x = -size; x <= size; x++) {

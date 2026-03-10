@@ -76,11 +76,47 @@ public class Board {
             default: return new Position(x, y);
         }
     }
-    public void printVisualBoard(int size) {
+    public void printGridBoard(int size) {
         for (int y = size; y >= -size; y--) {
-            String line1 = "";
-            String line2 = "";
-            String line3 = "";
+            for (int x = -size; x <= size; x++) {
+                System.out.print("+-----");
+            }
+            System.out.println("+");
+
+            for (int x = -size; x <= size; x++) {
+                Tile t = getTile(x, y);
+                if (t == null) {
+                    System.out.print("|     ");
+                } else {
+                    System.out.print("|  " + t.getNorth() + "  ");
+                }
+            }
+            System.out.println("|");
+
+            for (int x = -size; x <= size; x++) {
+                Tile t = getTile(x, y);
+                if (t == null) {
+                    System.out.print("|     ");
+                } else {
+                    System.out.print("|" + t.getWest() + "   " + t.getEast());
+                }
+            }
+            System.out.println("|");
+
+            for (int x = -size; x <= size; x++) {
+                Tile t = getTile(x, y);
+                if (t == null) {
+                    System.out.print("|     ");
+                } else {
+                    System.out.print("|  " + t.getSouth() + "  ");
+                }
+            }
+            System.out.println("|");
         }
+
+        for (int x = -size; x <= size; x++) {
+            System.out.print("+-----");
+        }
+        System.out.println("+");
     }
 }

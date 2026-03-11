@@ -4,8 +4,11 @@ import java.net.URI;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
+import game.Board;
+
 public class ReflectorClient extends WebSocketClient {    
     private final String playerId;
+    private final Board board = new  Board();
 
 
     public ReflectorClient(String uri, String playerId) throws Exception {

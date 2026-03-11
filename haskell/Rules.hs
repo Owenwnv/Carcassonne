@@ -206,3 +206,7 @@ getBord t 1 = est t
 getBord t 2 = sud t
 getBord t 3 = ouest t
 getBord _ _ = error "getBord: direction invalide"
+
+segsDuBord :: Bord -> [SegId]
+segsDuBord (BordSimple s)       = [segId s]
+segsDuBord (BordTraverse s1 _ s2) = [segId s1, segId s2]

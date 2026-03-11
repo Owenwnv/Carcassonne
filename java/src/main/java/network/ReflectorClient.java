@@ -46,6 +46,9 @@ public class ReflectorClient extends WebSocketClient {
         String tuile = msg.getParam(0);
         String joueur = msg.getParam(1);
         System.out.println("[OFFERS] tuile=" + tuile + " joueur=" + joueur);
+        if(playerId.equals(joueur)){
+            sendPlace(tuile, 0, 0, "none");
+        }
     }
 
     private void handlePlaces(Message msg) {

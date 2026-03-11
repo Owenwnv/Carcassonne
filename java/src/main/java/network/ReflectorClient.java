@@ -51,6 +51,15 @@ public class ReflectorClient extends WebSocketClient {
     private void handlePlaces(Message msg) {
         System.out.println("[PLACES] " + msg.getSource() + " en " + msg.getParam(1));
     }
-    
+
+    private void handleBlames(Message msg) {
+        System.out.println("[BLAMES] rang=" + msg.getParam(0) + " raison=" + msg.getParam(1));
+    }
+
+    private void handleScores(Message msg) {
+        System.out.println("[SCORES] " + msg.getParam(0) + " gagne " + msg.getParam(1) + " pts");
+    }
+
+
 }
 

@@ -18,7 +18,7 @@ data Segment = Segment
     , segId   :: SegId
     } deriving (Show, Eq)
 
-data Bord = BordSimple Segment | BordTraverse Segment Terrain Segment  
+data Bord = BordSimple Segment | BordTraverse Segment Segment Segment  
     deriving (Show, Eq)
 
 data Tuile = Tuile
@@ -44,12 +44,20 @@ data GameState = GameState
     , meeples :: [Meeple]
     } deriving (Show)
 
+data Structure = Structure
+    { sType     :: Terrain
+    , sCases    :: [(Coordonnee, SegId)]
+    , sComplete :: Bool
+    , sBlasons  :: Int
+    } deriving (Show)
+
 initGame :: [Tuile] -> [PlayerId] -> GameState
 initGame tuiles joueurs = GameState
     { board = Map.empty
     , deck = tuiles
     , players = joueurs
     , turnIndex = 0
+    , meeples = []
     }
 
 -- fonction qui calcule le tour suivant
@@ -76,18 +84,17 @@ charToTerrain 'f' = Just Pre
 charToTerrain _ = Nothing
 
 parseTile :: String -> Maybe Tuile
-parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
-                    bords = splitBords tile
-
-                in case bords of
-                    [n, e, s, o] -> do
-                        bn <- parseBord n
-                        be <- parseBord e
-                        bs <- parseBord s
-                        bo <- parseBord o
-
-                        return (Tuile bn be bs bo hasAbbaye)
-                    _ -> Nothing
+parseTile cs =
+    let (tile, hasAbbaye) = stripAbbaye cs
+        bords             = splitBords tile
+    in case bords of
+        [n, e, s, o] -> do
+            bn <- parseBord n
+            be <- parseBord e
+            bs <- parseBord s
+            bo <- parseBord o
+            return (Tuile bn be bs bo hasAbbaye)
+        _ -> Nothing
 
 stripAbbaye :: String -> (String, Maybe Centre)
 stripAbbaye str = case reverse str of
@@ -116,7 +123,7 @@ parseTraverse s = do
             (t1, reste1, id1) <- parseZone s
             (voie,  reste2)   <- parseVoie reste1
             (t2, _, id2)      <- parseZone reste2
-            return (BordTraverse (Segment t1 id1) voie (Segment t2 id2))
+            return (BordTraverse (Segment t1 id1) (Segment voie 0) (Segment t2 id2))
 
 parseZone :: String -> Maybe (Terrain, String, SegId)
 parseZone [] = Nothing
@@ -148,7 +155,7 @@ terrainCompatible Pre _ = False
 
 terrainBord :: Bord -> Terrain
 terrainBord (BordSimple s) = terrain s
-terrainBord (BordTraverse _ t _) = t
+terrainBord (BordTraverse _ t _) = terrain t
 
 compatibleBord :: Bord -> Bord -> Bool
 compatibleBord b1 b2 = terrainCompatible (terrainBord b1) (terrainBord b2)
@@ -197,6 +204,31 @@ testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt b
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
 legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
 
+-- Debut partje scoring
 
-oppose ::
+-- Direction : 0=nord, 1=est, 2=sud, 3=ouest
+getBord :: Tuile -> Int -> Bord
+getBord t 0 = nord t
+getBord t 1 = est t
+getBord t 2 = sud t
+getBord t 3 = ouest t
+getBord _ _ = error "getBord: direction invalide"
 
+segsDuBord :: Bord -> [SegId]
+segsDuBord (BordSimple s)       = [segId s]
+segsDuBord (BordTraverse s1 _ s2) = [segId s1, segId s2]
+
+segmentsConnectes :: Tuile -> Tuile -> Int -> [(SegId, SegId)]
+segmentsConnectes tA tB direction =
+    let bordA = getBord tA direction
+        bordB = getBord tB ((direction + 2) `mod` 4) 
+        segsA = segsDuBord bordA
+        segsB = reverse (segsDuBord bordB) 
+    in zip segsA segsB
+
+-- Tous les segments d'une tuile avec leur terrain et segId
+segmentsLocaux :: Tuile -> [(SegId, Terrain)]
+segmentsLocaux t = nub $ concatMap segsDeBord [nord t, est t, sud t, ouest t]
+    where
+        segsDeBord (BordSimple s)         = [(segId s, terrain s)]
+        segsDeBord (BordTraverse s1 v s2) = [(segId s1, terrain s1), (segId v, terrain v), (segId s2, terrain s2)]

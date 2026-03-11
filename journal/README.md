@@ -47,6 +47,7 @@ Cette semaine, on a presque terminé tout le module Rules.hs en Haskell. La gest
 # semaine 7
 
 # semaine 8
+Cette semaine, nous avons implémenté le WebSocket côté client en Java ainsi qu'avancé significativement sur le moteur de jeu en Haskell, notamment sur la partie scoring. Nous rencontrons quelques difficultés mais le travail progresse. Il reste à finaliser le scoring, développer l'interface graphique et implémenter le referee.
 
 # semaine 9
 

@@ -214,7 +214,7 @@ segsDuBord (BordTraverse s1 _ s2) = [segId s1, segId s2]
 segmentsConnectes :: Tuile -> Tuile -> Int -> [(SegId, SegId)]
 segmentsConnectes tA tB direction =
     let bordA = getBord tA direction
-        bordB = getBord tB (direction + 2 `mod` 4) 
+        bordB = getBord tB ((direction + 2) `mod` 4) 
         segsA = segsDuBord bordA
         segsB = reverse (segsDuBord bordB) 
     in zip segsA segsB

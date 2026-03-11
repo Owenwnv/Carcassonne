@@ -60,6 +60,14 @@ public class ReflectorClient extends WebSocketClient {
         System.out.println("[SCORES] " + msg.getParam(0) + " gagne " + msg.getParam(1) + " pts");
     }
 
+    private void handleElects(Message msg) {
+        System.out.println("[ELECTS] " + msg.getParam(0) + " est " + msg.getParam(1));
+    }
+
+    private void handleLeaves(Message msg) {
+        System.out.println("[LEAVES] " + msg.getSource() + " quitte");
+    }
+
 
 }
 

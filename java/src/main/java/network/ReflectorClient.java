@@ -70,7 +70,8 @@ public class ReflectorClient extends WebSocketClient {
     public void sendPlace(String tile, int x, int y, String meeple) {
         send(playerId + " PLACES " + tile + " " + x + ":" + y + " " + meeple);
     }
-
-
+    public void leave() {
+        send(playerId + " LEAVES");
+    }
 }
 

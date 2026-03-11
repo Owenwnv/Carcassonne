@@ -33,4 +33,14 @@ public class ReflectorClient extends WebSocketClient {
             default -> System.out.println("[ignored] " + msg);
         }
     }
+    @Override
+    public void onClose(int code, String reason, boolean remote) {
+        System.out.println("[WS] déconnecté : " + reason);
+    }
+    @Override
+    public void onError(Exception e) {
+        System.err.println("[WS] erreur : " + e.getMessage());
+    }
+
 }
+

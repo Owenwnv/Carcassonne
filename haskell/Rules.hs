@@ -44,6 +44,13 @@ data GameState = GameState
     , meeples :: [Meeple]
     } deriving (Show)
 
+data Structure = Structure
+    { sType     :: Terrain
+    , sCases    :: [(Coordonnee, SegId)]
+    , sComplete :: Bool
+    , sBlasons  :: Int
+    } deriving (Show)
+
 initGame :: [Tuile] -> [PlayerId] -> GameState
 initGame tuiles joueurs = GameState
     { board = Map.empty

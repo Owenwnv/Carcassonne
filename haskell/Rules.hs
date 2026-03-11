@@ -197,3 +197,12 @@ testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt b
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
 legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
 
+-- Debut partje scoring
+
+-- Direction : 0=nord, 1=est, 2=sud, 3=ouest
+getBord :: Tuile -> Int -> Bord
+getBord t 0 = nord t
+getBord t 1 = est t
+getBord t 2 = sud t
+getBord t 3 = ouest t
+getBord _ _ = error "getBord: direction invalide"

@@ -1,4 +1,4 @@
-package game.network;
+package network;
 
 import java.util.Arrays;
 import java.util.List;
@@ -35,5 +35,8 @@ public class Message {
                 words[1],
                 Arrays.asList(words).subList(2, words.length)
         );
+    }
+    public String getParam(int i) {
+        return i < params.size() ? params.get(i) : null;
     }
 }

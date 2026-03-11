@@ -1,0 +1,77 @@
+package network;
+import java.net.URI;
+
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+
+public class ReflectorClient extends WebSocketClient {    
+    private final String playerId;
+
+
+    public ReflectorClient(String uri, String playerId) throws Exception {
+        super(new URI(uri));
+        this.playerId = playerId;
+    }
+    @Override
+    public void onOpen(ServerHandshake handshake) {
+        System.out.println(" connecté");
+        send(playerId + " ENTERS");
+    }
+    
+    @Override
+    public void onMessage(String raw) {
+        Message msg = Message.parse(raw);
+        if (msg == null) return;
+
+        switch (msg.getKeyword()) {
+            case "OFFERS" -> handleOffers(msg);
+            case "PLACES" -> handlePlaces(msg);
+            case "BLAMES" -> handleBlames(msg);
+            case "SCORES" -> handleScores(msg);
+            case "ELECTS" -> handleElects(msg);
+            case "LEAVES" -> handleLeaves(msg);
+            default -> System.out.println("[ignored] " + msg);
+        }
+    }
+    @Override
+    public void onClose(int code, String reason, boolean remote) {
+        System.out.println("[WS] déconnecté : " + reason);
+    }
+    @Override
+    public void onError(Exception e) {
+        System.err.println("[WS] erreur : " + e.getMessage());
+    }
+
+    private void handleOffers(Message msg) {
+        String tuile = msg.getParam(0);
+        String joueur = msg.getParam(1);
+        System.out.println("[OFFERS] tuile=" + tuile + " joueur=" + joueur);
+    }
+
+    private void handlePlaces(Message msg) {
+        System.out.println("[PLACES] " + msg.getSource() + " en " + msg.getParam(1));
+    }
+
+    private void handleBlames(Message msg) {
+        System.out.println("[BLAMES] rang=" + msg.getParam(0) + " raison=" + msg.getParam(1));
+    }
+
+    private void handleScores(Message msg) {
+        System.out.println("[SCORES] " + msg.getParam(0) + " gagne " + msg.getParam(1) + " pts");
+    }
+
+    private void handleElects(Message msg) {
+        System.out.println("[ELECTS] " + msg.getParam(0) + " est " + msg.getParam(1));
+    }
+
+    private void handleLeaves(Message msg) {
+        System.out.println("[LEAVES] " + msg.getSource() + " quitte");
+    }
+    public void sendPlace(String tile, int x, int y, String meeple) {
+        send(playerId + " PLACES " + tile + " " + x + ":" + y + " " + meeple);
+    }
+    public void leave() {
+        send(playerId + " LEAVES");
+    }
+}
+

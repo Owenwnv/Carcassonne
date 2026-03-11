@@ -77,18 +77,17 @@ charToTerrain 'f' = Just Pre
 charToTerrain _ = Nothing
 
 parseTile :: String -> Maybe Tuile
-parseTile cs = let (tile, hasAbbaye) = stripAbbaye cs
-                    bords = splitBords tile
-
-                in case bords of
-                    [n, e, s, o] -> do
-                        bn <- parseBord n
-                        be <- parseBord e
-                        bs <- parseBord s
-                        bo <- parseBord o
-
-                        return (Tuile bn be bs bo hasAbbaye)
-                    _ -> Nothing
+parseTile cs =
+    let (tile, hasAbbaye) = stripAbbaye cs
+        bords             = splitBords tile
+    in case bords of
+        [n, e, s, o] -> do
+            bn <- parseBord n
+            be <- parseBord e
+            bs <- parseBord s
+            bo <- parseBord o
+            return (Tuile bn be bs bo hasAbbaye)
+        _ -> Nothing
 
 stripAbbaye :: String -> (String, Maybe Centre)
 stripAbbaye str = case reverse str of
@@ -197,7 +196,4 @@ testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt b
 
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
 legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
-
-
-oppose ::
 

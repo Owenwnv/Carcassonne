@@ -218,3 +218,10 @@ segmentsConnectes tA tB direction =
         segsA = segsDuBord bordA
         segsB = reverse (segsDuBord bordB) 
     in zip segsA segsB
+
+-- Tous les segments d'une tuile avec leur terrain et segId
+segmentsLocaux :: Tuile -> [(SegId, Terrain)]
+segmentsLocaux t = nub $ concatMap segsDeBord [nord t, est t, sud t, ouest t]
+    where
+        segsDeBord (BordSimple s)         = [(segId s, terrain s)]
+        segsDeBord (BordTraverse s1 v s2) = [(segId s1, terrain s1), (0, v), (segId s2, terrain s2)]

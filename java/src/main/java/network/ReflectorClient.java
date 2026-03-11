@@ -42,5 +42,15 @@ public class ReflectorClient extends WebSocketClient {
         System.err.println("[WS] erreur : " + e.getMessage());
     }
 
+    private void handleOffers(Message msg) {
+        String tuile = msg.getParam(0);
+        String joueur = msg.getParam(1);
+        System.out.println("[OFFERS] tuile=" + tuile + " joueur=" + joueur);
+    }
+
+    private void handlePlaces(Message msg) {
+        System.out.println("[PLACES] " + msg.getSource() + " en " + msg.getParam(1));
+    }
+    
 }
 

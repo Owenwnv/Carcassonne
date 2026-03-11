@@ -67,6 +67,9 @@ public class ReflectorClient extends WebSocketClient {
     private void handleLeaves(Message msg) {
         System.out.println("[LEAVES] " + msg.getSource() + " quitte");
     }
+    public void sendPlace(String tile, int x, int y, String meeple) {
+        send(playerId + " PLACES " + tile + " " + x + ":" + y + " " + meeple);
+    }
 
 
 }

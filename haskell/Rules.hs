@@ -116,7 +116,7 @@ parseTraverse s = do
             (t1, reste1, id1) <- parseZone s
             (voie,  reste2)   <- parseVoie reste1
             (t2, _, id2)      <- parseZone reste2
-            return (BordTraverse (Segment t1 id1) voie (Segment t2 id2))
+            return (BordTraverse (Segment t1 id1) (Segment voie 0) (Segment t2 id2))
 
 parseZone :: String -> Maybe (Terrain, String, SegId)
 parseZone [] = Nothing
@@ -148,7 +148,7 @@ terrainCompatible Pre _ = False
 
 terrainBord :: Bord -> Terrain
 terrainBord (BordSimple s) = terrain s
-terrainBord (BordTraverse _ t _) = t
+terrainBord (BordTraverse _ t _) = terrain t
 
 compatibleBord :: Bord -> Bord -> Bool
 compatibleBord b1 b2 = terrainCompatible (terrainBord b1) (terrainBord b2)

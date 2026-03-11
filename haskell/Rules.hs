@@ -18,7 +18,7 @@ data Segment = Segment
     , segId   :: SegId
     } deriving (Show, Eq)
 
-data Bord = BordSimple Segment | BordTraverse Segment Terrain Segment  
+data Bord = BordSimple Segment | BordTraverse Segment Segment Segment  
     deriving (Show, Eq)
 
 data Tuile = Tuile
@@ -224,4 +224,4 @@ segmentsLocaux :: Tuile -> [(SegId, Terrain)]
 segmentsLocaux t = nub $ concatMap segsDeBord [nord t, est t, sud t, ouest t]
     where
         segsDeBord (BordSimple s)         = [(segId s, terrain s)]
-        segsDeBord (BordTraverse s1 v s2) = [(segId s1, terrain s1), (0, v), (segId s2, terrain s2)]
+        segsDeBord (BordTraverse s1 v s2) = [(segId s1, terrain s1), (segId v, terrain v), (segId s2, terrain s2)]

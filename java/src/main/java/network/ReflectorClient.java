@@ -17,4 +17,20 @@ public class ReflectorClient extends WebSocketClient {
         System.out.println(" connecté");
         send(playerId + " ENTERS");
     }
+    
+    @Override
+    public void onMessage(String raw) {
+        Message msg = Message.parse(raw);
+        if (msg == null) return;
+
+        switch (msg.getKeyword()) {
+            case "OFFERS" -> handleOffers(msg);
+            case "PLACES" -> handlePlaces(msg);
+            case "BLAMES" -> handleBlames(msg);
+            case "SCORES" -> handleScores(msg);
+            case "ELECTS" -> handleElects(msg);
+            case "LEAVES" -> handleLeaves(msg);
+            default -> System.out.println("[ignored] " + msg);
+        }
+    }
 }

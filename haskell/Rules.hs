@@ -50,6 +50,7 @@ initGame tuiles joueurs = GameState
     , deck = tuiles
     , players = joueurs
     , turnIndex = 0
+    , meeples = []
     }
 
 -- fonction qui calcule le tour suivant

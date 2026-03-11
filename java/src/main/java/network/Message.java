@@ -36,4 +36,7 @@ public class Message {
                 Arrays.asList(words).subList(2, words.length)
         );
     }
+    public String getParam(int i) {
+        return i < params.size() ? params.get(i) : null;
+    }
 }

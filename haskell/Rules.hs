@@ -3,7 +3,6 @@ import Data.List (nub)
 import qualified Data.Map as Map
 import Data.Char (isDigit, digitToInt)
 
-
 type SegId = Int
 
 data Terrain = Ville | VilleBlason | Route  | Pre
@@ -232,3 +231,10 @@ segmentsLocaux t = nub $ concatMap segsDeBord [nord t, est t, sud t, ouest t]
     where
         segsDeBord (BordSimple s)         = [(segId s, terrain s)]
         segsDeBord (BordTraverse s1 v s2) = [(segId s1, terrain s1), (segId v, terrain v), (segId s2, terrain s2)]
+
+
+-- Point de départ : tous les (Coordonnee, SegId) du board
+tousLesSegments :: Board -> [(Coordonnee, SegId, Terrain)]
+tousLesSegments board = concatMap f (Map.toList board)
+    where
+        f (coord, tuile) = map (\(sid, t) -> (coord, sid, t)) (segmentsLocaux tuile)

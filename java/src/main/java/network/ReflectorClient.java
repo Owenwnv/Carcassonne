@@ -28,13 +28,26 @@ public class ReflectorClient extends WebSocketClient {
         if (msg == null) return;
 
         switch (msg.getKeyword()) {
-            case "OFFERS" -> handleOffers(msg);
-            case "PLACES" -> handlePlaces(msg);
-            case "BLAMES" -> handleBlames(msg);
-            case "SCORES" -> handleScores(msg);
-            case "ELECTS" -> handleElects(msg);
-            case "LEAVES" -> handleLeaves(msg);
-            default -> System.out.println("[ignored] " + msg);
+            case "OFFERS":
+                handleOffers(msg);
+                break;
+            case "PLACES":
+                handlePlaces(msg);
+                break;
+            case "BLAMES":
+                handleBlames(msg);
+                break;
+            case "SCORES":
+                handleScores(msg);
+                break;
+            case "ELECTS":
+                handleElects(msg);
+                break;
+            case "LEAVES":
+                handleLeaves(msg);
+                break;
+            default:
+                System.out.println("[ignored] " + msg);
         }
     }
     @Override

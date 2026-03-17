@@ -82,7 +82,7 @@ public class ReflectorClient extends WebSocketClient {
         int y = Integer.parseInt(coords[1]);
         board.place(new Tile(tileCode), x, y);
         System.out.println("\n>>> " + source + " a posé " + tileCode + " en " + x + ":" + y);
-        board.printGridBoard(2);
+        board.printBoard();
     }
 
     private void handleBlames(Message msg) {

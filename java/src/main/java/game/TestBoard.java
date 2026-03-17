@@ -12,6 +12,6 @@ public class TestBoard {
         board.place(t1,0,0);
         board.place(t2,1,0);
 
-        board.printGridBoard(2);
+        board.printBoard();
     }
 }

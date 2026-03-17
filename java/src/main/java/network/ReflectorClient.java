@@ -5,6 +5,7 @@ import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
 import game.Board;
+import game.Tile;
 
 public class ReflectorClient extends WebSocketClient {    
     private final String playerId;
@@ -55,7 +56,13 @@ public class ReflectorClient extends WebSocketClient {
     }
 
     private void handlePlaces(Message msg) {
-        System.out.println("[PLACES] " + msg.getSource() + " en " + msg.getParam(1));
+        String source = msg.getSource();
+        String tileCode = msg.getParam(0);
+        String[] coords = msg.getParam(1).split(":");
+        int x = Integer.parseInt(coords[0]);
+        int y = Integer.parseInt(coords[1]);
+        board.place(new Tile(tileCode), x, y);
+        System.out.println("[PLACES] " + source + " a posé " + tileCode + " en " + x + ":" + y);
     }
 
     private void handleBlames(Message msg) {

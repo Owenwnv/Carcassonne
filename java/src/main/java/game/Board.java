@@ -45,6 +45,7 @@ public class Board {
     }
 
     private boolean compatibleWithNeighbor(Tile tile, Tile neighbor, Direction dir) {
+        assert dir.opposite() != null;
         return tile.compatibleSides(
                 tile.getSegmentsOnSide(dir),
                 neighbor.getSegmentsOnSide(dir.opposite())

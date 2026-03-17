@@ -238,3 +238,12 @@ tousLesSegments :: Board -> [(Coordonnee, SegId, Terrain)]
 tousLesSegments board = concatMap f (Map.toList board)
     where
         f (coord, tuile) = map (\(sid, t) -> (coord, sid, t)) (segmentsLocaux tuile)
+
+
+-- Un bord est ouvert si la case voisine dans cette direction est vide
+estOuvert :: Board -> Coordonnee -> Int -> Bool
+estOuvert board (x,y) 0 = Map.notMember (x, y+1) board
+estOuvert board (x,y) 1 = Map.notMember (x+1, y) board
+estOuvert board (x,y) 2 = Map.notMember (x, y-1) board
+estOuvert board (x,y) 3 = Map.notMember (x-1, y) board
+estOuvert _ _ _          = False

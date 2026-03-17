@@ -47,7 +47,29 @@ Cette semaine, on a presque terminé tout le module Rules.hs en Haskell. La gest
 # semaine 7
 
 # semaine 8
+
 Cette semaine, nous avons implémenté le WebSocket côté client en Java ainsi qu'avancé significativement sur le moteur de jeu en Haskell, notamment sur la partie scoring. Nous rencontrons quelques difficultés mais le travail progresse. Il reste à finaliser le scoring, développer l'interface graphique et implémenter le referee.
+
+---
+
+# Bilan de mi-parcours
+
+L'équipe a mis en place une architecture robuste et fonctionnelle, utilisant java pour le moteur de jeu, python pour les
+scripts annexes et haskell pour la gestion des règles. Le coeur du jeu en java est totalement opérationnel et fiabilisé par
+des tests unitaires automatisés sous maven (mvn test). De plus, le client réseau en java est désormais capable de se
+connecter au réflecteur, de lire les offres, de jouer des tuiles et de mettre à jour le plateau localement.
+
+Au cours du développement, des ajustements stratégiques majeurs ont été réalisés, notamment le passage d'une interface
+graphique initialement prévue en java vers une application web moderne en react. Le moteur java génère d'ailleurs déjà le
+fichier json nécessaire pour alimenter le front-end. Parallèlement, le choix de repousser temporairement le développement de
+l'intelligence artificielle et de l'arbitre a permis de consolider efficacement la logique de jeu de base et l'intégration des
+règles en haskell.
+
+Pour la dernière ligne droite du projet, l'effort principal devra se concentrer sur la finalisation du système de score en
+haskell, une tâche complexe nécessitant le calcul des zones fermées comme les villes et les routes. Il faudra également
+terminer le développement des composants visuels en react pour afficher le plateau, et achever le programme de l'arbitre pour
+qu'il puisse valider ou sanctionner les coups joués. Enfin, l'amélioration de la logique de jeu du bot constituerait une
+excellente touche finale pour parfaire le rendu global.
 
 # semaine 9
 

@@ -50,27 +50,28 @@ public class ReflectorClient extends WebSocketClient {
         String tuileCode = msg.getParam(0);
         String joueur = msg.getParam(1);
         System.out.println("[OFFERS] tuile=" + tuileCode + " joueur=" + joueur);
-        
-        if (playerId.equals(joueur)) {
-            Tile tile = new Tile(tuileCode);
-            boolean played = false;
 
-            search:
-            for (int x = -10; x <= 10; x++) {
-                for (int y = -10; y <= 10; y++) {
-                    for (int rot = 0; rot < 4; rot++) {
-                        if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
-                            sendPlace(tile.getCode(), x, y, "none");
-                            played = true;
-                            break search;
-                        }
-                        tile.rotateRight();
+        if (!playerId.equals(joueur)) return;
+
+        boolean played = false;
+
+        search:
+        for (int x = -10; x <= 10; x++) {
+            for (int y = -10; y <= 10; y++) {
+                Tile tile = new Tile(tuileCode); // nouvelle tuile à chaque case
+                for (int rot = 0; rot < 4; rot++) {
+                    if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
+                        sendPlace(tile.getCode(), x, y, "none");
+                        played = true;
+                        break search;
                     }
+                    tile.rotateRight();
                 }
             }
-            if (!played) {
-                System.out.println("[BOT] Impossible de jouer la tuile " + tuileCode);
-            }
+        }
+
+        if (!played) {
+            System.out.println("[BOT] Impossible de jouer la tuile " + tuileCode);
         }
     }
 
@@ -81,8 +82,7 @@ public class ReflectorClient extends WebSocketClient {
         int x = Integer.parseInt(coords[0]);
         int y = Integer.parseInt(coords[1]);
         board.place(new Tile(tileCode), x, y);
-        System.out.println("\n>>> " + source + " a posé " + tileCode + " en " + x + ":" + y);
-        board.printBoard();
+        System.out.println(">>> " + source + " a posé " + tileCode + " en " + x + ":" + y);
     }
 
     private void handleBlames(Message msg) {

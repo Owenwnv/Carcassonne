@@ -39,4 +39,8 @@ public class Message {
     public String getParam(int i) {
         return i < params.size() ? params.get(i) : null;
     }
+    @Override
+    public String toString() {
+        return source + " " + keyword + " " + String.join(" ", params);
+    }
 }

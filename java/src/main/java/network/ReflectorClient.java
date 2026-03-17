@@ -78,7 +78,9 @@ public class ReflectorClient extends WebSocketClient {
     private void handlePlaces(Message msg) {
         String source = msg.getSource();
         String tileCode = msg.getParam(0);
-        String[] coords = msg.getParam(1).split(":");
+        String coordStr = msg.getParam(1);
+        if (coordStr == null || !coordStr.contains(":")) return;
+        String[] coords = coordStr.split(":");
         int x = Integer.parseInt(coords[0]);
         int y = Integer.parseInt(coords[1]);
         board.place(new Tile(tileCode), x, y);

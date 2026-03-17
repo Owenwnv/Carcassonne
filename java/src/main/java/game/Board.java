@@ -35,7 +35,7 @@ public class Board {
     private boolean hasValidNeighbors(Tile tile, int x, int y) {
         boolean hasNeighbor = false;
         for (Direction dir : Direction.values()) {
-            Tile neighbor = tiles.get(dir.offset(x, y));
+            Tile neighbor = tiles.get(getNeighborPosition(x, y, dir));
             if (neighbor != null) {
                 hasNeighbor = true;
                 if (!compatibleWithNeighbor(tile, neighbor, dir)) return false;

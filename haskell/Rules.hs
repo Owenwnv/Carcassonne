@@ -278,3 +278,29 @@ voisinsConnectes board coord@(x,y) sid = concatMap check [0..3]
                 Just tvoisin ->
                     let paires = segmentsConnectes tuile tvoisin k
                     in [ (vcoord, sid2) | (sid1, sid2) <- paires, sid1 == sid ]
+
+
+-- parcours en largeur depuis un segment de départ, retourne tous les segments connectés
+bfsStructure :: Board -> (Coordonnee, SegId) -> Set (Coordonnee, SegId) -> ([(Coordonnee, SegId)], Set (Coordonnee, SegId), Bool, Int)
+bfsStructure board depart visite = go [depart] visite [] True 0
+    where
+        go [] vis acc complet blasons = (acc, vis, complet, blasons)
+        go ((coord, sid):queue) vis acc complet blasons
+            | Set.member (coord, sid) vis = go queue vis acc complet blasons
+            | otherwise =
+                let vis'    = Set.insert (coord, sid) vis
+                    tuile   = board Map.! coord
+                    terrain_ = lookup sid (segmentsLocaux tuile)
+                    -- voisins connectés sur la même tuile (même segId sur d'autres bords)
+                    memesTuile = [(coord, sid) | (sid', _) <- segmentsLocaux tuile, sid' == sid]
+                    -- voisins sur les tuiles adjacentes
+                    voisinsAdj = voisinsConnectes board coord sid
+                    nouveaux   = filter (\s -> Set.notMember s vis') (memesTuile ++ voisinsAdj)
+                    -- est-ce que ce bord est ouvert (pas de voisin) ?
+                    ouvert     = any (estOuvert board coord) [0..3]
+                    blasons'   = case terrain_ of
+                                    Just VilleBlason -> blasons + 1
+                                    _                -> blasons
+                in go (queue ++ nouveaux) vis' ((coord, sid) : acc) (complet && not ouvert) blasons'
+
+                

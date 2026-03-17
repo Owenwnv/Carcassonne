@@ -23,3 +23,34 @@ function Tile({tile}){
     </div>
   );
 }
+
+function Board(){
+  const size=2;
+  const grid=[];
+
+  for(let y=size; y>=-size; y--){
+    const row = [];
+
+    for (let x=-size; x<=size; x++){
+      const key= `${x},${y}`;
+      row.push(<Tile key={key} tile={board[key]} />);
+    }
+
+    grid.push(
+      <div key={y} className="row">
+        {row}
+      </div>
+    );
+  }
+
+  return <div className="board">{grid}</div>;
+}
+
+export default function App() {
+  return (
+    <div className="app">
+      <h1>Carcassonne Viewer</h1>
+      <Board />
+    </div>
+  );
+}

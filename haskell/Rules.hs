@@ -203,7 +203,7 @@ testerRotation board t c = [ (c, t1) | t1 <- take 4 (iterate rotate t), fitsAt b
 legalMoves :: Board -> Tuile -> [(Coordonnee,Tuile)] -- fait une liste de tuple avc la bonne rotation de tuile correspondant a la bonne coordoonnee
 legalMoves board t = concatMap (testerRotation board t) (getPlayableLocations board t)
 
--- Debut partje scoring
+-- Debut partie scoring
 
 -- Direction : 0=nord, 1=est, 2=sud, 3=ouest
 getBord :: Tuile -> Int -> Bord
@@ -260,3 +260,21 @@ construireStructures board = go (tousLesSegments board) Set.empty []
                 let (cases, visite', complet, blasons) = bfsStructure board (coord, sid) visite
                     structure = Structure t cases complet blasons
                 in go reste visite' (structure : acc)
+
+
+voisinsConnectes :: Board -> Coordonnee -> SegId -> [(Coordonnee, SegId)]
+voisinsConnectes board coord@(x,y) sid = concatMap check [0..3]
+    where
+        voisin 0 = (x, y+1)
+        voisin 1 = (x+1, y)
+        voisin 2 = (x, y-1)
+        voisin 3 = (x-1, y)
+        voisin _ = coord
+        check k =
+            let tuile   = board Map.! coord
+                vcoord  = voisin k
+            in case Map.lookup vcoord board of
+                Nothing -> []
+                Just tvoisin ->
+                    let paires = segmentsConnectes tuile tvoisin k
+                    in [ (vcoord, sid2) | (sid1, sid2) <- paires, sid1 == sid ]

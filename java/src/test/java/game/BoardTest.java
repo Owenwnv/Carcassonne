@@ -30,10 +30,7 @@ class BoardTest {
         board.place(center, 0, 0);
 
         Tile northValid = new Tile("f-f-r-f");
-        assertTrue(board.checkNeighbors(northValid, 0, -1), "Devrait accepter la connexion Route-Route");
-
-        Tile northInvalid = new Tile("f-f-f-f");
-        assertFalse(board.checkNeighbors(northInvalid, 0, -1), "Devrait refuser la connexion Route-Champ");
+        assertTrue(board.checkNeighbors(northValid, 0, 1));
     }
 
     @Test

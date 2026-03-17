@@ -73,48 +73,26 @@ public class Board {
             default: return new Position(x, y);
         }
     }
-    // a supprimer en introduisant l'interface graphique
-    public void printGridBoard(int size) {
-        for (int y = size; y >= -size; y--) {
-            for (int x = -size; x <= size; x++) {
-                System.out.print("+-----");
+    
+    public String exportToJson() {
+        StringBuilder sb = new StringBuilder("[\n");
+        int count = 0;
+        
+        for (Map.Entry<Position, Tile> entry : tiles.entrySet()) {
+            Position p = entry.getKey();
+            Tile t = entry.getValue();
+            
+            sb.append("  { \"x\": ").append(p.getX())
+              .append(", \"y\": ").append(p.getY())
+              .append(", \"code\": \"").append(t.getCode()).append("\" }");
+            
+            if (++count < tiles.size()) {
+                sb.append(",");
             }
-            System.out.println("+");
-
-            for (int x = -size; x <= size; x++) {
-                Tile t = getTile(x, y);
-                if (t == null) {
-                    System.out.print("|     ");
-                } else {
-                    System.out.print("|  " + t.getNorth() + "  ");
-                }
-            }
-            System.out.println("|");
-
-            for (int x = -size; x <= size; x++) {
-                Tile t = getTile(x, y);
-                if (t == null) {
-                    System.out.print("|     ");
-                } else {
-                    System.out.print("|" + t.getWest() + "   " + t.getEast());
-                }
-            }
-            System.out.println("|");
-
-            for (int x = -size; x <= size; x++) {
-                Tile t = getTile(x, y);
-                if (t == null) {
-                    System.out.print("|     ");
-                } else {
-                    System.out.print("|  " + t.getSouth() + "  ");
-                }
-            }
-            System.out.println("|");
+            sb.append("\n");
         }
-
-        for (int x = -size; x <= size; x++) {
-            System.out.print("+-----");
-        }
-        System.out.println("+");
+        
+        sb.append("]");
+        return sb.toString();
     }
 }

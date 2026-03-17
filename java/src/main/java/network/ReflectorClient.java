@@ -47,11 +47,30 @@ public class ReflectorClient extends WebSocketClient {
     }
 
     private void handleOffers(Message msg) {
-        String tuile = msg.getParam(0);
+        String tuileCode = msg.getParam(0);
         String joueur = msg.getParam(1);
-        System.out.println("[OFFERS] tuile=" + tuile + " joueur=" + joueur);
-        if(playerId.equals(joueur)){
-            sendPlace(tuile, 0, 0, "none");
+        System.out.println("[OFFERS] tuile=" + tuileCode + " joueur=" + joueur);
+        
+        if (playerId.equals(joueur)) {
+            Tile tile = new Tile(tuileCode);
+            boolean played = false;
+
+            search:
+            for (int x = -10; x <= 10; x++) {
+                for (int y = -10; y <= 10; y++) {
+                    for (int rot = 0; rot < 4; rot++) {
+                        if (board.canPlace(tile, x, y) && board.checkNeighbors(tile, x, y)) {
+                            sendPlace(tile.getCode(), x, y, "none");
+                            played = true;
+                            break search;
+                        }
+                        tile.rotateRight();
+                    }
+                }
+            }
+            if (!played) {
+                System.out.println("[BOT] Impossible de jouer la tuile " + tuileCode);
+            }
         }
     }
 

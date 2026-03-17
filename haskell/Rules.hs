@@ -247,3 +247,16 @@ estOuvert board (x,y) 1 = Map.notMember (x+1, y) board
 estOuvert board (x,y) 2 = Map.notMember (x, y-1) board
 estOuvert board (x,y) 3 = Map.notMember (x-1, y) board
 estOuvert _ _ _          = False
+
+
+construireStructures :: Board -> [Structure]
+construireStructures board = go (tousLesSegments board) Set.empty []
+    where
+        go [] _ acc = acc
+        go ((coord, sid, t):reste) visite acc
+            | Set.member (coord, sid) visite = go reste visite acc
+            | t == Pre = go reste (Set.insert (coord, sid) visite) acc  
+            | otherwise =
+                let (cases, visite', complet, blasons) = bfsStructure board (coord, sid) visite
+                    structure = Structure t cases complet blasons
+                in go reste visite' (structure : acc)

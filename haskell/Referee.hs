@@ -1,3 +1,11 @@
+-- Module Referee : arbitre du jeu Carcassonne
+-- Se connecte au réflecteur via WebSocket et supervise le déroulement d'une partie.
+-- Écoute les messages du protocole (OFFERS, PLACES, CLOSES...) et y répond :
+--   - valide les placements de tuiles et de meeples via GameModel
+--   - émet SCORES pour attribuer les points après chaque structure complétée
+--   - émet BLAMES pour signaler un placement illégal
+--   - déclenche l'évaluation finale en fin de partie
+
 module Referee where
 
 import GameModel

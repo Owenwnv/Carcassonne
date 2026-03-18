@@ -366,3 +366,23 @@ joueursMajoritaires meeples cases =
         maxCount  = maximum (map snd comptes)
     in if null comptes then []
        else [p | (p, n) <- comptes, n == maxCount]
+
+
+evaluerStructures :: GameState -> Bool -> (GameState, Map.Map PlayerId Int)
+evaluerStructures gs finDePartie =
+    let structures     = if finDePartie
+                            then construireStructures (board gs)
+                            else structuresCompletees (board gs)
+        scoresInit     = Map.fromList [(p, 0) | p <- players gs]
+        (gs', scores') = foldr evalUne (gs, scoresInit) structures
+    in evaluerAbbayes gs' scores' finDePartie
+    where
+        evalUne s (gameState, scores) =
+            let cases           = sCases s
+                gagnants        = joueursMajoritaires (meeples gameState) cases
+                points          = scoreStructure s finDePartie
+                scores'         = foldr (\p acc -> Map.insertWith (+) p points acc) scores gagnants
+                meeplesARetirer = [(pid, c, sid) | (pid, c, sid) <- meeples gameState, (c, sid) `elem` cases]
+                nouveauxMeeples = filter (`notElem` meeplesARetirer) (meeples gameState)
+                gameState'      = gameState { meeples = nouveauxMeeples }
+            in (gameState', scores')

@@ -10,7 +10,7 @@ import game.Tile;
 public class ReflectorClient extends WebSocketClient {    
     private final String playerId;
     private final Board board = new  Board();
-
+    private boolean gameOver = false;
 
     public ReflectorClient(String uri, String playerId) throws Exception {
         super(new URI(uri));
@@ -21,7 +21,11 @@ public class ReflectorClient extends WebSocketClient {
         System.out.println(" connecté");
         send(playerId + " ENTERS");
     }
-    
+
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
     @Override
     public void onMessage(String raw) {
         Message msg = Message.parse(raw);
@@ -45,6 +49,9 @@ public class ReflectorClient extends WebSocketClient {
                 break;
             case "LEAVES":
                 handleLeaves(msg);
+                break;
+            case "CLOSES":
+                gameOver = true;
                 break;
             default:
                 System.out.println("[ignored] " + msg);

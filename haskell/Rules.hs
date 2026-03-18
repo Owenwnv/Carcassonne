@@ -1,3 +1,12 @@
+-- Module GameModel : modèle du jeu Carcassonne et moteur de règles
+-- Définit les types de base (Tuile, Bord, Segment, Terrain, GameState...)
+-- et implémente l'ensemble des règles du jeu :
+--   - parsing des tuiles depuis la nomenclature du protocole (ex: "C-frf0-f0rf-C")
+--   - placement et rotation des tuiles (fitsAt, legalMoves, placeTile)
+--   - détection des structures connectées par BFS (construireStructures)
+--   - scoring des villes, routes et abbayes (scoreStructure, scoreAbbaye)
+--   - gestion des meeples et attribution des points par joueur (evaluerStructures)
+
 module GameModel where
 import Data.List (nub)
 import qualified Data.Map as Map

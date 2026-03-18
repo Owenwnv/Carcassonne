@@ -25,6 +25,15 @@ main = do
     loop conn ref
 
 
+
+sendBlame :: Connection -> String -> IO ()
+sendBlame conn raison = sendTextData conn ("referee BLAMES " <> raison)
+
+
+sendScores :: Connection -> Map.Map PlayerId Int -> IO ()
+sendScores conn scores = mapM_ send (Map.toList scores)
+    where send (pid, pts) = sendTextData conn ("referee SCORES " <> pid <> " " <> show pts)
+
 handlePlaces :: Connection -> IORef GameState -> String -> String -> Int -> Int -> String -> IO ()
 handlePlaces conn ref src tileStr x y meeple = do
     gs <- readIORef ref

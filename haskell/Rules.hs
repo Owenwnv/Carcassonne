@@ -324,4 +324,13 @@ scoreAbbaye :: Board -> Coordonnee -> Int
 scoreAbbaye board (x, y) =
     let voisinsAutour = [(x+dx, y+dy) | dx <- [-1..1], dy <- [-1..1], (dx,dy) /= (0,0)]
         nbVoisins = length (filter (`Map.member` board) voisinsAutour)
-    in 1 + nbVoisins  
+    in 1 + nbVoisins
+
+
+scorerBoard :: Board -> Bool -> Int
+scorerBoard board finDePartie =
+    let structures = construireStructures board
+        scoreStruct = sum (map (\s -> scoreStructure s finDePartie) structures)
+        abbayes = [ c | (c, t) <- Map.toList board, centre t == Just Abbaye ]
+        scoreAbb = sum (map (scoreAbbaye board) abbayes)
+    in scoreStruct + scoreAbb

@@ -68,10 +68,11 @@ nextTurn state = state
     }
 
 placeTile :: GameState -> Tuile -> Coordonnee -> Maybe GameState
-placeTile gs t c | fitsAt (board gs) t c = Just (nextTurn gs)
-        { board = Map.insert c t (board gs)
-        , deck  = filter (/= t) (deck gs)
-        }
+placeTile gs t c 
+    | fitsAt (board gs) t c = 
+        let gs' = gs { board = Map.insert c t (board gs)
+                     , deck  = filter (/= t) (deck gs) }
+        in Just (nextTurn gs')
     | otherwise = Nothing
 
 rotate :: Tuile -> Tuile

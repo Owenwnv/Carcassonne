@@ -14,3 +14,14 @@ loop conn ref = do
         Just (PLACES src tuile x y meeple) -> handlePlaces conn ref src tuile x y meeple
         Just CLOSES -> handleFin conn ref
         _ -> loop conn ref
+
+
+main :: IO ()
+main = do
+    conn <- connectTo "localhost" 3000 "/"
+    ref  <- newIORef initState  
+    sendTextData conn "referee ENTERS"
+    sendTextData conn "referee ELECTS referee player" 
+    loop conn ref
+
+

@@ -355,3 +355,14 @@ placeMeeple :: GameState -> PlayerId -> Coordonnee -> SegId -> Maybe GameState
 placeMeeple gs pid coord sid
     | canPlaceMeeple (board gs) (meeples gs) coord sid = Just gs { meeples = (pid, coord, sid) : meeples gs }
     | otherwise = Nothing
+
+
+joueursMajoritaires :: [Meeple] -> [(Coordonnee, SegId)] -> [PlayerId]
+joueursMajoritaires meeples cases =
+    let meeplesDS = [(pid, c, sid) | (pid, c, sid) <- meeples, (c, sid) `elem` cases]
+        joueurs   = nub (map (\(pid,_,_) -> pid) meeplesDS)
+        compte p  = length (filter (\(pid,_,_) -> pid == p) meeplesDS)
+        comptes   = map (\p -> (p, compte p)) joueurs
+        maxCount  = maximum (map snd comptes)
+    in if null comptes then []
+       else [p | (p, n) <- comptes, n == maxCount]

@@ -15,6 +15,22 @@ public class BoardServer extends WebSocketServer {
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
         System.out.println("[BoardServer] React connecté");
     }
+    @Override
+    public void onClose(WebSocket conn, int code, String reason, boolean remote) {
+        System.out.println("[BoardServer] React déconnecté");
+    }
 
+    @Override
+    public void onMessage(WebSocket conn, String message) {}
+
+    @Override
+    public void onError(WebSocket conn, Exception e) {
+        System.err.println("[BoardServer] erreur : " + e.getMessage());
+    }
+
+    @Override
+    public void onStart() {
+        System.out.println("[BoardServer] démarré sur port " + getPort());
+    }
 
 }

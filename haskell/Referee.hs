@@ -5,6 +5,14 @@ import Network.WebSockets
 import Data.IORef
 
 
+data Message
+    = Offers String String        -- tuile joueur
+    | Places String String Int Int String  -- src tuile x y meeple
+    | Closes
+    | Elects String String        -- id role
+    | Unknown
+    deriving (Show)
+
 loop :: Connection -> IORef GameState -> IO ()
 loop conn ref = do
     msg <- receiveData conn

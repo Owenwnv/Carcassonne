@@ -73,6 +73,9 @@ excellente touche finale pour parfaire le rendu global.
 
 # semaine 9
 
+Finalisation du pdf de mi parcours, résolution de problèmes réseau en cours (reflector), ajout d'une règle de fin de jeu, mise en place d'un moyen
+de communication entre java et react, finalisation de rules et début de referee en haskell, affichage dynamique en react, mise à jour de l'UML
+
 # semaine 10
 
 # semaine 11

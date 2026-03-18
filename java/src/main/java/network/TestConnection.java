@@ -7,11 +7,14 @@ public class TestConnection {
         System.out.println("Connexion au réflecteur...");
         client.connectBlocking();
         
-        Thread.sleep(5000);
+        while (!client.isGameOver()) {
+            Thread.sleep(100);
+        }
     
         client.leave();
         client.closeBlocking();
         
         System.out.println("Déconnecté.");
+        
     }
 }

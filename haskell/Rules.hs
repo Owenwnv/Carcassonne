@@ -2,6 +2,8 @@ module GameModel where
 import Data.List (nub)
 import qualified Data.Map as Map
 import Data.Char (isDigit, digitToInt)
+import Data.Set (Set)
+import qualified Data.Set as Set
 
 type SegId = Int
 

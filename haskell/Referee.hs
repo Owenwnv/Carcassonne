@@ -75,3 +75,10 @@ splitCoord :: String -> Maybe (Int, Int)
 splitCoord s = case break (== ':') s of
     (xs, ':':ys) -> Just (read xs, read ys)
     _            -> Nothing
+
+
+parseSid :: String -> Maybe SegId
+parseSid "none" = Nothing
+parseSid s      = case reads s of
+    [(n, "")] -> Just n
+    _         -> Nothing

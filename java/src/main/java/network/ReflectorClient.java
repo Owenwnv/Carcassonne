@@ -11,7 +11,8 @@ public class ReflectorClient extends WebSocketClient {
     private final String playerId;
     private final Board board = new  Board();
     private boolean gameOver = false;
-
+    private final BoardServer boardServer = new BoardServer(4000);
+    
     public ReflectorClient(String uri, String playerId) throws Exception {
         super(new URI(uri));
         this.playerId = playerId;
@@ -19,6 +20,7 @@ public class ReflectorClient extends WebSocketClient {
     @Override
     public void onOpen(ServerHandshake handshake) {
         System.out.println(" connecté");
+        boardServer.start();
         send(playerId + " ENTERS");
     }
 
@@ -105,6 +107,7 @@ public class ReflectorClient extends WebSocketClient {
         int y = Integer.parseInt(coords[1]);
         board.place(new Tile(tileCode), x, y);
         System.out.println(">>> " + source + " a posé " + tileCode + " en " + x + ":" + y);
+        boardServer.broadcast(board.exportToJson()); 
     }
 
     private void handleBlames(Message msg) {

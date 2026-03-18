@@ -386,3 +386,26 @@ evaluerStructures gs finDePartie =
                 nouveauxMeeples = filter (`notElem` meeplesARetirer) (meeples gameState)
                 gameState'      = gameState { meeples = nouveauxMeeples }
             in (gameState', scores')
+
+
+evaluerAbbayes :: GameState -> Map.Map PlayerId Int -> Bool -> (GameState, Map.Map PlayerId Int)
+evaluerAbbayes gs scores finDePartie =
+    let abbayes = [ (c, pid)
+                  | (pid, c, sid) <- meeples gs
+                  , Just tuile <- [Map.lookup c (board gs)]
+                  , centre tuile == Just Abbaye
+                  , sid == -1
+                  ]
+        evalAbbaye (coord, pid) (gameState, sc) =
+            let points          = scoreAbbaye (board gameState) coord
+                complet         = points == 9
+                doitEvaluer     = complet || finDePartie
+                sc'             = if doitEvaluer
+                                    then Map.insertWith (+) pid points sc
+                                    else sc
+                nouveauxMeeples = if doitEvaluer
+                                    then filter (\(p,c,_) -> not (p == pid && c == coord)) (meeples gameState)
+                                    else meeples gameState
+                gameState'      = gameState { meeples = nouveauxMeeples }
+            in (gameState', sc')
+    in foldr evalAbbaye (gs, scores) abbayes

@@ -69,3 +69,9 @@ handleFin conn ref = do
     gs <- readIORef ref
     let (_, scores) = evaluerStructures gs True
     sendScores conn scores
+
+
+splitCoord :: String -> Maybe (Int, Int)
+splitCoord s = case break (== ':') s of
+    (xs, ':':ys) -> Just (read xs, read ys)
+    _            -> Nothing

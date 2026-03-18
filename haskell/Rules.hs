@@ -305,4 +305,16 @@ bfsStructure board depart visite = go [depart] visite [] True 0
                                     _                -> blasons
                 in go (queue ++ nouveaux) vis' ((coord, sid) : acc) (complet && not ouvert) blasons'
 
-                
+
+scoreStructure :: Structure -> Bool -> Int
+scoreStructure s finDePartie = case sType s of
+    Ville ->
+        let mult = if sComplete s then 2 else if finDePartie then 1 else 0
+            nbTuiles = length (nub (map fst (sCases s)))
+        in (nbTuiles + sBlasons s) * mult
+    Route ->
+        if sComplete s || finDePartie
+        then length (nub (map fst (sCases s)))
+        else 0
+    Pre -> 0  
+    _ -> 0          

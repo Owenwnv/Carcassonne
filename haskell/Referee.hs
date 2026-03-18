@@ -56,3 +56,8 @@ handlePlaces conn ref src tileStr x y meeple = do
                         loop conn ref
 
 
+handleFin :: Connection -> IORef GameState -> IO ()
+handleFin conn ref = do
+    gs <- readIORef ref
+    let (_, scores) = evaluerStructures gs True
+    sendScores conn scores

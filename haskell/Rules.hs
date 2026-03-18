@@ -336,3 +336,9 @@ scorerBoard board finDePartie =
         abbayes = [ c | (c, t) <- Map.toList board, centre t == Just Abbaye ]
         scoreAbb = sum (map (scoreAbbaye board) abbayes)
     in scoreStruct + scoreAbb
+
+
+structuresCompletees :: Board -> [Structure]
+structuresCompletees board = filter sComplete (construireStructures board)
+
+

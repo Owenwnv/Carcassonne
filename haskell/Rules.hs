@@ -342,3 +342,16 @@ structuresCompletees :: Board -> [Structure]
 structuresCompletees board = filter sComplete (construireStructures board)
 
 
+canPlaceMeeple :: Board -> [Meeple] -> Coordonnee -> SegId -> Bool
+canPlaceMeeple board meeples coord sid =
+    let structures = construireStructures board
+        structureDuSeg = filter (\s -> (coord, sid) `elem` sCases s) structures
+    in all (\s -> not (any (meepleDansStructure s) meeples)) structureDuSeg
+    where
+        meepleDansStructure s (_, c, seg) = (c, seg) `elem` sCases s
+
+
+placeMeeple :: GameState -> PlayerId -> Coordonnee -> SegId -> Maybe GameState
+placeMeeple gs pid coord sid
+    | canPlaceMeeple (board gs) (meeples gs) coord sid = Just gs { meeples = (pid, coord, sid) : meeples gs }
+    | otherwise = Nothing

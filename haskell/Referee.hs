@@ -90,3 +90,22 @@ parseSid "none" = Nothing
 parseSid s      = case reads s of
     [(n, "")] -> Just n
     _         -> Nothing
+
+
+parseMessage :: [String] -> Maybe Message
+parseMessage (_:kw:params) = case kw of
+    "OFFERS" -> case params of
+        (tuile:joueur:_) -> Just (Offers tuile joueur)
+        _                -> Nothing
+    "PLACES" -> case params of
+        (tuile:coord:meeple:_) -> case splitCoord coord of
+            Just (x, y) -> Just (Places "" tuile x y meeple)
+            Nothing     -> Nothing
+        _                -> Nothing
+    "CLOSES" -> Just Closes
+    "ELECTS" -> case params of
+        (id':role:_) -> Just (Elects id' role)
+        _            -> Nothing
+    _ -> Just Unknown
+parseMessage _ = Nothing
+

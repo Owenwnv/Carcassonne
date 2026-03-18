@@ -25,3 +25,25 @@ main = do
     loop conn ref
 
 
+handlePlaces :: Connection -> IORef GameState -> String -> String -> Int -> Int -> String -> IO ()
+handlePlaces conn ref src tileStr x y meeple = do
+    gs <- readIORef ref
+    case parseTile tileStr of
+        Nothing -> sendBlame conn "invalid-tile"
+        Just t  -> case placeTile gs t (x, y) of
+            Nothing  -> sendBlame conn "illegal-position"
+            Just gs' -> do
+                let gs'' = if meeple == "none" then Just gs'
+                           else do
+                               sid <- parseSid meeple
+                               placeMeeple gs' src (x,y) sid
+                case gs'' of
+                    Nothing  -> sendBlame conn "illegal-meeple"
+                    Just gs3 -> do
+                        writeIORef ref gs3
+                        let (gs4, scores) = evaluerStructures gs3 False
+                        writeIORef ref gs4
+                        sendScores conn scores
+                        loop conn ref
+
+

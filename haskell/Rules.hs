@@ -317,4 +317,11 @@ scoreStructure s finDePartie = case sType s of
         then length (nub (map fst (sCases s)))
         else 0
     Pre -> 0  
-    _ -> 0          
+    _ -> 0
+
+
+scoreAbbaye :: Board -> Coordonnee -> Int
+scoreAbbaye board (x, y) =
+    let voisinsAutour = [(x+dx, y+dy) | dx <- [-1..1], dy <- [-1..1], (dx,dy) /= (0,0)]
+        nbVoisins = length (filter (`Map.member` board) voisinsAutour)
+    in 1 + nbVoisins  

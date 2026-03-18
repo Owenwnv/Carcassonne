@@ -35,7 +35,7 @@ public class Board {
     private boolean hasValidNeighbors(Tile tile, int x, int y) {
         boolean hasNeighbor = false;
         for (Direction dir : Direction.values()) {
-            Tile neighbor = tiles.get(getNeighborPosition(x, y, dir));
+            Tile neighbor = tiles.get(dir.offset(x, y));
             if (neighbor != null) {
                 hasNeighbor = true;
                 if (!compatibleWithNeighbor(tile, neighbor, dir)) return false;
@@ -45,53 +45,25 @@ public class Board {
     }
 
     private boolean compatibleWithNeighbor(Tile tile, Tile neighbor, Direction dir) {
+        assert dir.opposite() != null;
         return tile.compatibleSides(
                 tile.getSegmentsOnSide(dir),
                 neighbor.getSegmentsOnSide(dir.opposite())
         );
     }
 
-    public void printBoard() {
-        for (int y = -3; y <= 3; y++) {
-            for (int x = -3; x <= 3; x++) {
-                Tile t = getTile(x, y);
-                if (t == null)
-                    System.out.print("[     ]");
-                else
-                    System.out.print("[" + t.getCode() + "]");
-            }
-            System.out.println();
-        }
-    }
-    
-    private Position getNeighborPosition(int x, int y, Direction dir) {
-        switch (dir) {
-            case NORTH: return new Position(x, y - 1);
-            case SOUTH: return new Position(x, y + 1);
-            case EAST:  return new Position(x + 1, y);
-            case WEST:  return new Position(x - 1, y);
-            default: return new Position(x, y);
-        }
-    }
-    
     public String exportToJson() {
         StringBuilder sb = new StringBuilder("[\n");
         int count = 0;
-        
         for (Map.Entry<Position, Tile> entry : tiles.entrySet()) {
             Position p = entry.getKey();
             Tile t = entry.getValue();
-            
             sb.append("  { \"x\": ").append(p.getX())
-              .append(", \"y\": ").append(p.getY())
-              .append(", \"code\": \"").append(t.getCode()).append("\" }");
-            
-            if (++count < tiles.size()) {
-                sb.append(",");
-            }
+                    .append(", \"y\": ").append(p.getY())
+                    .append(", \"code\": \"").append(t.getCode()).append("\" }");
+            if (++count < tiles.size()) sb.append(",");
             sb.append("\n");
         }
-        
         sb.append("]");
         return sb.toString();
     }

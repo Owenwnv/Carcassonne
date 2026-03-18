@@ -138,6 +138,7 @@ parseZone (c:cs) = case charToTerrain c of
 
 parseVoie :: String -> Maybe (Terrain, String)
 parseVoie ('r':cs) = Just (Route, cs)
+parseVoie ('s':cs) = Just (Route, cs) -- pour une riviere
 parseVoie _        = Nothing
 
 

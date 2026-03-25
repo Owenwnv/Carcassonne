@@ -77,14 +77,7 @@ handlePlaces conn ref src tileStr x y meeple rang = do
                         let (gs4, scores) = evaluerStructures gs3 False
                         writeIORef ref gs4
                         sendScores conn scores
-                        case deck gs4 of
-                            [] -> handleFin conn ref
-                            (t:ts) -> do
-                                modifyIORef ref (\g -> g { deck = ts })
-                                let joueur = if null (players gs4) then "java-bot" 
-                                             else players gs4 !! (turnIndex gs4)
-                                WS.sendTextData conn (pack $ "referee OFFERS " <> tileToCode t <> " " <> joueur)
-                                loop conn ref (rang+1)
+                        loop conn ref (rang+1)
 
 
 handleFin :: Connection -> IORef GameState -> IO ()
@@ -132,25 +125,3 @@ handleOffers conn ref tuile joueur rang = do
     WS.sendTextData conn (pack $ "referee OFFERS " <> tuile <> " " <> joueur)
     loop conn ref (rang+1)
 
-
-tileToCode :: Tuile -> String
-tileToCode (Tuile n e s o c) = 
-    bordToCode n <> "-" <> bordToCode e <> "-" <> bordToCode s <> "-" <> bordToCode o
-    <> case c of
-        Just Abbaye -> ":A"
-        Nothing     -> ""
-
-
-bordToCode :: Bord -> String
-bordToCode (BordSimple s) = terrainToChar (terrain s) : show (segId s)
-bordToCode (BordTraverse s1 _ s2) = 
-    terrainToChar (terrain s1) : show (segId s1) 
-    <> "r" 
-    <> terrainToChar (terrain s2) : show (segId s2)
-
-
-terrainToChar :: Terrain -> Char
-terrainToChar Ville      = 'c'
-terrainToChar VilleBlason = 'C'
-terrainToChar Route      = 'r'
-terrainToChar Pre        = 'f'

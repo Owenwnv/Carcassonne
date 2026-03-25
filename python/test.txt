@@ -1,9 +1,7 @@
-# Fichier de test 
 player1 ENTERS
 player2 ENTERS
-
-player1 PLACES f-f-f-f 0:0 -
-player2 PLACES c-f-c1-f 1:0 c
-
+player1 PLACES f-f-f-f 0:0 none
+player2 PLACES c-f-c1-f 1:0 none
 player1 LEAVES
 player2 LEAVES
+referee CLOSES

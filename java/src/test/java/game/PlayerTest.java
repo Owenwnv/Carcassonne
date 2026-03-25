@@ -42,4 +42,15 @@ class PlayerTest {
         player.addScore(9);
         assertEquals(14, player.getScore(), "Le score doit s'additionner correctement");
     }
+
+    @Test
+    void testDrawnTileStorage() {
+        Player player = new Player("Abderazak");
+        assertNull(player.getDrawnTile(), "aucune tuile au départ");
+        
+        Tile t = new Tile("r-r-r-r");
+        player.setDrawnTile(t);
+        
+        assertEquals(t, player.getDrawnTile(), "la tuile piochée doit être mémorisée");
+    }
 }

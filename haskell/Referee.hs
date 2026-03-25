@@ -109,3 +109,17 @@ parseMessage (_:kw:params) = case kw of
     _ -> Just Unknown
 parseMessage _ = Nothing
 
+
+handleOffers :: WS.Connection -> IORef GameState -> String -> String -> IO ()
+handleOffers conn ref tuile joueur = do
+    gs <- readIORef ref
+    case parseTile tuile of
+        Nothing -> sendBlame conn "invalid-tile"
+        Just t  ->
+            let moves = legalMoves (board gs) t
+            in case moves of
+                []          -> sendBlame conn "no-legal-move"
+                ((c, t'):_) -> do
+                    let (x, y) = c
+                    WS.sendTextData conn (joueur <> " PLACES " <> tuile <> " " <> show x <> ":" <> show y <> " none")
+                    loop conn ref

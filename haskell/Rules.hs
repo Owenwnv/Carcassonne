@@ -173,9 +173,10 @@ compatibleBord :: Bord -> Bord -> Bool
 compatibleBord b1 b2 = terrainCompatible (terrainBord b1) (terrainBord b2)
 
 
--- regarde si on peut placer une tuile a une coordonnee dans le board, ne marche pas pour le premier coup, a modifier ici ou faire un cas précis dans le main
+-- regarde si on peut placer une tuile a une coordonnee dans le board
+-- si le board est vide, le premier coup est toujours valide
 fitsAt :: Board -> Tuile -> Coordonnee -> Bool
-fitsAt board t@(Tuile n e s o _) c@(x,y) = case Map.member c board of
+fitsAt board t@(Tuile n e s o _) c@(x,y) = if Map.null board then True else case Map.member c board of
                                             True -> False
                                             False -> case Map.member (x, y-1) board || Map.member (x+1, y) board || Map.member (x, y+1) board || Map.member (x-1, y) board of
                                                         False -> False

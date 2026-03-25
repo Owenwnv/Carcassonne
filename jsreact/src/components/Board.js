@@ -3,7 +3,10 @@ import Tile from "./Tile";
 
 export default function Board() {
   const size = 2;
-  const [board, setBoard] = useState({});
+  const [board, setBoard] = useState({
+    "0,0": "f-f-r-f:A",
+    "1,0": "r-f-f-f:A"
+  });
 
   useEffect(() => {
     const socket = new WebSocket("ws://localhost:4000");

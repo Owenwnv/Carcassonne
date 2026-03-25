@@ -77,4 +77,15 @@ class BoardTest {
         Tile invalidMiddleTile = new Tile("c-f-c-r");
         assertFalse(board.checkNeighbors(invalidMiddleTile, 1, 0), "Doit refuser si au moins UN des voisins est incompatible");
     }
+
+    @Test
+    void testExportToJson() {
+        Tile t1 = new Tile("c-f-c-f");
+        board.place(t1, 0, 0);
+        String json = board.exportToJson();
+        assertTrue(json.startsWith("[\n") && json.endsWith("\n]"), "manque les crochets");
+        assertTrue(json.contains("\"x\": 0"), "manque x");
+        assertTrue(json.contains("\"y\": 0"), "manque y");
+        assertTrue(json.contains("\"code\": \"c-f-c-f\""), "manque code tuile");
+    }
 }

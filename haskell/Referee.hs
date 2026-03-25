@@ -13,6 +13,7 @@ import Network.WebSockets
 import Data.IORef
 import qualified Data.Map as Map
 import qualified Network.WebSockets as WS
+import Data.Text (unpack)
 
 
 data GameMessage
@@ -30,7 +31,7 @@ loop conn ref = do
         Just (Offers tuile joueur)      -> handleOffers conn ref tuile joueur
         Just (Places src tuile x y mee) -> handlePlaces conn ref src tuile x y mee
         Just Closes                     -> handleFin conn ref
-        _                               -> loop conn r
+        _                               -> loop conn ref
 
 main :: IO ()
 main = WS.runClient "localhost" 3000 "/" $ \conn -> do

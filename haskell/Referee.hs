@@ -147,3 +147,10 @@ bordToCode (BordTraverse s1 _ s2) =
     terrainToChar (terrain s1) : show (segId s1) 
     <> "r" 
     <> terrainToChar (terrain s2) : show (segId s2)
+
+
+terrainToChar :: Terrain -> Char
+terrainToChar Ville      = 'c'
+terrainToChar VilleBlason = 'C'
+terrainToChar Route      = 'r'
+terrainToChar Pre        = 'f'

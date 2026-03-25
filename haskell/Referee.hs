@@ -40,7 +40,7 @@ main :: IO ()
 main = WS.runClient "localhost" 3000 "/" $ \conn -> do
     ref <- newIORef (initGame [] [])
     WS.sendTextData conn (pack "referee ENTERS")
-    loop conn ref 0
+    loop conn ref 1 -- pas 0 car c reflecteur le tt premier msg
 
 
 sendBlame :: Connection -> Int -> String -> IO ()

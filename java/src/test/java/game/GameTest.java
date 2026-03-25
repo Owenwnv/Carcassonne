@@ -36,4 +36,11 @@ class GameTest {
         
         assertFalse(game.isOver(), "Le jeu ne doit pas être terminé au début");
     }
+
+    @Test
+    void testStartGamePlacesFirstTile() {
+        Game game = new Game();
+        game.startGame();
+        assertNotNull(game.getBoard().getTile(0, 0), "La méthode startGame doit placer une tuile en (0,0)");
+    }
 }

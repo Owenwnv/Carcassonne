@@ -43,4 +43,13 @@ class GameTest {
         game.startGame();
         assertNotNull(game.getBoard().getTile(0, 0), "La méthode startGame doit placer une tuile en (0,0)");
     }
+
+    @Test
+    void testDrawTileForCurrentPlayer() {
+        Game game = new Game();
+        game.addPlayer(new Player("Wassim"));
+        Tile drawn = game.drawTileForCurrentPlayer();
+        assertNotNull(drawn);
+        assertEquals(drawn, game.getCurrentPlayer().getDrawnTile());
+    }
 }

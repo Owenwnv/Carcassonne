@@ -15,7 +15,7 @@ import qualified Data.Map as Map
 import qualified Network.WebSockets as WS
 
 
-data Message
+data GameMessage
     = Offers String String        -- tuile joueur
     | Places String String Int Int String  -- src tuile x y meeple
     | Closes
@@ -25,21 +25,18 @@ data Message
 
 loop :: Connection -> IORef GameState -> IO ()
 loop conn ref = do
-    msg <- receiveData conn
-    let parsed = parseMessage (words msg)
-    case parsed of
-        Just (OFFERS tuile joueur) -> handleOffers conn ref tuile joueur
-        Just (PLACES src tuile x y meeple) -> handlePlaces conn ref src tuile x y meeple
-        Just CLOSES -> handleFin conn ref
-        _ -> loop conn ref
-
+    msg <- unpack <$> WS.receiveData conn
+    case parseMessage (words msg) of
+        Just (Offers tuile joueur)      -> handleOffers conn ref tuile joueur
+        Just (Places src tuile x y mee) -> handlePlaces conn ref src tuile x y mee
+        Just Closes                     -> handleFin conn ref
+        _                               -> loop conn r
 
 main :: IO ()
 main = WS.runClient "localhost" 3000 "/" $ \conn -> do
     ref <- newIORef (initGame [] [])
     WS.sendTextData conn ("referee ENTERS" :: String)
     loop conn ref
-
 
 
 sendBlame :: Connection -> String -> IO ()
@@ -92,7 +89,7 @@ parseSid s      = case reads s of
     _         -> Nothing
 
 
-parseMessage :: [String] -> Maybe Message
+parseMessage :: [String] -> Maybe GameMessage
 parseMessage (_:kw:params) = case kw of
     "OFFERS" -> case params of
         (tuile:joueur:_) -> Just (Offers tuile joueur)

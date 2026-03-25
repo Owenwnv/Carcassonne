@@ -53,8 +53,10 @@ handlePlaces conn ref src tileStr x y meeple = do
     gs <- readIORef ref
     case parseTile tileStr of
         Nothing -> sendBlame conn "invalid-tile"
+        loop conn ref
         Just t  -> case placeTile gs t (x, y) of
             Nothing  -> sendBlame conn "illegal-position"
+            loop conn ref
             Just gs' -> do
                 let gs'' = if meeple == "none" then Just gs'
                            else do
@@ -62,6 +64,7 @@ handlePlaces conn ref src tileStr x y meeple = do
                                placeMeeple gs' src (x,y) sid
                 case gs'' of
                     Nothing  -> sendBlame conn "illegal-meeple"
+                    loop conn ref
                     Just gs3 -> do
                         writeIORef ref gs3
                         let (gs4, scores) = evaluerStructures gs3 False

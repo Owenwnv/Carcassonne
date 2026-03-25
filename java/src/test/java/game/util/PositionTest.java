@@ -1,7 +1,9 @@
 package game.util;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class PositionTest {
 
@@ -15,5 +17,15 @@ class PositionTest {
         assertEquals(p1.hashCode(), p2.hashCode(), "Leurs hashCodes devraient être identiques");
         
         assertNotEquals(p1, p3);
+    }
+
+    @Test
+    void testGettersAndSetters() {
+        Position p = new Position(5, -3);
+        assertEquals(5, p.getX());
+        assertEquals(-3, p.getY());
+        p.setPosition(10, 20);
+        assertEquals(10, p.getX());
+        assertEquals(20, p.getY());
     }
 }

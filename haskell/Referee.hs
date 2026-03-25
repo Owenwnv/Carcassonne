@@ -6,7 +6,7 @@
 --   - émet BLAMES pour signaler un placement illégal
 --   - déclenche l'évaluation finale en fin de partie
 
-module Referee where
+module Main where
 
 import GameModel
 import Network.WebSockets
@@ -24,27 +24,27 @@ data GameMessage
     | Unknown
     deriving (Show)
 
-loop :: Connection -> IORef GameState -> IO ()
-loop conn ref = do
+loop :: Connection -> IORef GameState -> Int -> IO ()
+loop conn ref rang = do
     msg <- unpack <$> WS.receiveData conn
     case parseMessage (words msg) of
-        Just (Offers tuile joueur)      -> handleOffers conn ref tuile joueur
-        Just (Places src tuile x y mee) -> handlePlaces conn ref src tuile x y mee
+        Just (Offers tuile joueur)      -> handleOffers conn ref tuile joueur rang
+        Just (Places src tuile x y mee) -> handlePlaces conn ref src tuile x y mee rang
         Just Closes                     -> handleFin conn ref
         Just (Elects id' "player")       -> do  
             modifyIORef ref (\gs -> gs { players = players gs ++ [id'] })
-            loop conn ref
-        _                               -> loop conn ref
+            loop conn ref (rang+1)
+        _                               -> loop conn ref (rang+1)
 
 main :: IO ()
 main = WS.runClient "localhost" 3000 "/" $ \conn -> do
     ref <- newIORef (initGame [] [])
     WS.sendTextData conn (pack "referee ENTERS")
-    loop conn ref
+    loop conn ref 0
 
 
-sendBlame :: Connection -> String -> IO ()
-sendBlame conn raison = sendTextData conn (pack $ "referee BLAMES " <> raison)
+sendBlame :: Connection -> Int -> String -> IO ()
+sendBlame conn rang raison = sendTextData conn (pack $ "referee BLAMES " <> show rang <> " " <> raison)
 
 
 sendScores :: Connection -> Map.Map PlayerId Int -> IO ()
@@ -52,17 +52,17 @@ sendScores conn scores = mapM_ send (Map.toList scores)
     where send (pid, pts) = sendTextData conn (pack $ "referee SCORES " <> pid <> " " <> show pts)
 
 -- tourne en continue et ne s'arrete pas
-handlePlaces :: Connection -> IORef GameState -> String -> String -> Int -> Int -> String -> IO ()
-handlePlaces conn ref src tileStr x y meeple = do
+handlePlaces :: Connection -> IORef GameState -> String -> String -> Int -> Int -> String -> Int -> IO ()
+handlePlaces conn ref src tileStr x y meeple rang = do
     gs <- readIORef ref
     case parseTile tileStr of
         Nothing -> do
-            sendBlame conn "invalid-tile"
-            loop conn ref
+            sendBlame conn rang "invalid-tile"
+            loop conn ref (rang+1)
         Just t  -> case placeTile gs t (x, y) of
             Nothing  -> do
-                sendBlame conn "illegal-position"
-                loop conn ref
+                sendBlame conn rang "illegal-position"
+                loop conn ref (rang+1)
             Just gs' -> do
                 let gs'' = if meeple == "none" then Just gs'
                            else do
@@ -70,14 +70,14 @@ handlePlaces conn ref src tileStr x y meeple = do
                                placeMeeple gs' src (x,y) sid
                 case gs'' of
                     Nothing  -> do 
-                        sendBlame conn "illegal-meeple"
-                        loop conn ref
+                        sendBlame conn rang "illegal-meeple"
+                        loop conn ref (rang+1)
                     Just gs3 -> do
                         writeIORef ref gs3
                         let (gs4, scores) = evaluerStructures gs3 False
                         writeIORef ref gs4
                         sendScores conn scores
-                        loop conn ref
+                        loop conn ref (rang+1)
 
 
 handleFin :: Connection -> IORef GameState -> IO ()
@@ -85,6 +85,7 @@ handleFin conn ref = do
     gs <- readIORef ref
     let (_, scores) = evaluerStructures gs True
     sendScores conn scores
+    WS.sendClose conn (pack "fin de partie")
 
 
 splitCoord :: String -> Maybe (Int, Int)
@@ -119,7 +120,7 @@ parseMessage _ = Nothing
 
 
 -- le referee annonce juste la tuile, le joueur Java répond avec PLACES
-handleOffers :: WS.Connection -> IORef GameState -> String -> String -> IO ()
-handleOffers conn ref tuile joueur = do
+handleOffers :: WS.Connection -> IORef GameState -> String -> String -> Int -> IO ()
+handleOffers conn ref tuile joueur rang = do
     WS.sendTextData conn (pack $ "referee OFFERS " <> tuile <> " " <> joueur)
-    loop conn ref
+    loop conn ref (rang+1)

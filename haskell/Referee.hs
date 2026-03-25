@@ -139,3 +139,11 @@ tileToCode (Tuile n e s o c) =
     <> case c of
         Just Abbaye -> ":A"
         Nothing     -> ""
+
+
+bordToCode :: Bord -> String
+bordToCode (BordSimple s) = terrainToChar (terrain s) : show (segId s)
+bordToCode (BordTraverse s1 _ s2) = 
+    terrainToChar (terrain s1) : show (segId s1) 
+    <> "r" 
+    <> terrainToChar (terrain s2) : show (segId s2)

@@ -121,7 +121,5 @@ parseMessage _ = Nothing
 
 -- le referee annonce juste la tuile, le joueur Java répond avec PLACES
 handleOffers :: WS.Connection -> IORef GameState -> String -> String -> Int -> IO ()
-handleOffers conn ref tuile joueur rang = do
-    WS.sendTextData conn (pack $ "referee OFFERS " <> tuile <> " " <> joueur)
-    loop conn ref (rang+1)
+handleOffers conn ref _ _ rang = loop conn ref (rang+1)
 

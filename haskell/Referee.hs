@@ -35,11 +35,9 @@ loop conn ref = do
 
 
 main :: IO ()
-main = do
-    conn <- connectTo "localhost" 3000 "/"
-    ref  <- newIORef initState  
-    sendTextData conn "referee ENTERS"
-    sendTextData conn "referee ELECTS referee player" 
+main = WS.runClient "localhost" 3000 "/" $ \conn -> do
+    ref <- newIORef (initGame [] [])
+    WS.sendTextData conn ("referee ENTERS" :: String)
     loop conn ref
 
 

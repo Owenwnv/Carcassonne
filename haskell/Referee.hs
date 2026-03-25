@@ -11,6 +11,8 @@ module Referee where
 import GameModel
 import Network.WebSockets
 import Data.IORef
+import qualified Data.Map as Map
+import qualified Network.WebSockets as WS
 
 
 data Message

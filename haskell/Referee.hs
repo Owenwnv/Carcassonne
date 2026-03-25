@@ -13,7 +13,7 @@ import Network.WebSockets
 import Data.IORef
 import qualified Data.Map as Map
 import qualified Network.WebSockets as WS
-import Data.Text (unpack)
+import Data.Text (unpack, pack)
 
 
 data GameMessage
@@ -36,17 +36,17 @@ loop conn ref = do
 main :: IO ()
 main = WS.runClient "localhost" 3000 "/" $ \conn -> do
     ref <- newIORef (initGame [] [])
-    WS.sendTextData conn ("referee ENTERS" :: String)
+    WS.sendTextData conn (pack "referee ENTERS")
     loop conn ref
 
 
 sendBlame :: Connection -> String -> IO ()
-sendBlame conn raison = sendTextData conn ("referee BLAMES " <> raison)
+sendBlame conn raison = sendTextData conn (pack $ "referee BLAMES " <> raison)
 
 
 sendScores :: Connection -> Map.Map PlayerId Int -> IO ()
 sendScores conn scores = mapM_ send (Map.toList scores)
-    where send (pid, pts) = sendTextData conn ("referee SCORES " <> pid <> " " <> show pts)
+    where send (pid, pts) = sendTextData conn (pack $ "referee SCORES " <> pid <> " " <> show pts)
 
 handlePlaces :: Connection -> IORef GameState -> String -> String -> Int -> Int -> String -> IO ()
 handlePlaces conn ref src tileStr x y meeple = do
@@ -119,5 +119,5 @@ handleOffers conn ref tuile joueur = do
                 []          -> sendBlame conn "no-legal-move"
                 ((c, t'):_) -> do
                     let (x, y) = c
-                    WS.sendTextData conn (joueur <> " PLACES " <> tuile <> " " <> show x <> ":" <> show y <> " none")
+                    WS.sendTextData conn (pack $ joueur <> " PLACES " <> tuile <> " " <> show x <> ":" <> show y <> " none")
                     loop conn ref

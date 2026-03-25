@@ -21,4 +21,15 @@ class BoardServerTest {
         port = server.getPort();
     }
 
+    @AfterEach
+    void tearDown() throws Exception {
+        server.stop();
+    }
+
+    @Test
+    void testServerStarts() {
+        assertNotNull(server);
+        assertTrue(port > 0);
+    }
+
 }

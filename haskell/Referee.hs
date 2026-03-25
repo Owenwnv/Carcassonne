@@ -131,3 +131,11 @@ handleOffers :: WS.Connection -> IORef GameState -> String -> String -> Int -> I
 handleOffers conn ref tuile joueur rang = do
     WS.sendTextData conn (pack $ "referee OFFERS " <> tuile <> " " <> joueur)
     loop conn ref (rang+1)
+
+
+tileToCode :: Tuile -> String
+tileToCode (Tuile n e s o c) = 
+    bordToCode n <> "-" <> bordToCode e <> "-" <> bordToCode s <> "-" <> bordToCode o
+    <> case c of
+        Just Abbaye -> ":A"
+        Nothing     -> ""

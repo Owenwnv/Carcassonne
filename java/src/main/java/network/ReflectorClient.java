@@ -1,5 +1,7 @@
 package network;
 import java.net.URI;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
@@ -12,6 +14,8 @@ public class ReflectorClient extends WebSocketClient {
     private final Board board = new  Board();
     private boolean gameOver = false;
     private final BoardServer boardServer = new BoardServer(4000);
+    private final Map<String, Integer> scores = new HashMap<>();
+
     
     public ReflectorClient(String uri, String playerId) throws Exception {
         super(new URI(uri));
@@ -28,6 +32,10 @@ public class ReflectorClient extends WebSocketClient {
         return gameOver;
     }
 
+    public Map<String, Integer> getScores() {
+        return scores;
+    }
+    
     @Override
     public void onMessage(String raw) {
         Message msg = Message.parse(raw);
@@ -130,6 +138,13 @@ public class ReflectorClient extends WebSocketClient {
     }
     public void leave() {
         send(playerId + " LEAVES");
+    }
+    
+    private void printFinalScores() {
+        System.out.println("\n=== SCORES FINAUX ===");
+        scores.entrySet().stream()
+            .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+            .forEach(e -> System.out.println("  " + e.getKey() + " : " + e.getValue() + " pts"));
     }
 }
 

@@ -15,30 +15,30 @@ public class Deck {
     }
 
    private void initTiles() {
-    addTiles("f-f-f-f:A", 2);
-    addTiles("f-f-r-f:A", 4);
+    addTiles("f-f-r-f:A", 2);
+    addTiles("f-f-f-f:A",4);
     addTiles("C-C-C-C", 1);
-    addTiles("c-r-f-r", 4);
+    addTiles("c-frf0-f0-f0rf", 4);
     addTiles("c-f-f-f", 5);
     addTiles("f-C-f-C", 2);
     addTiles("f-c-f-c", 1);
     addTiles("c-f-c-f", 3);
-    addTiles("c-c-f-f", 2);
-    addTiles("c-r-r-f", 3);
-    addTiles("c-f-r-r", 3);
-    addTiles("c-r-r-r", 3);
+    addTiles("c-c0-f-f", 2);
+    addTiles("c-frf0-f0rf-f", 3);
+    addTiles("c-f-frf0-rf", 3);
+    addTiles("c-frf0-f0rf1-r", 3);// a revoir village
     addTiles("C-C-f-f", 2);
     addTiles("c-c-f-f", 3);
-    addTiles("C-C-r-r", 2);
-    addTiles("c-c-r-r", 3);
+    addTiles("C-frf0-f0rf-C", 2);
+    addTiles("c-frf0-f0rf-C", 3);
     addTiles("C-C-f-C", 1);
     addTiles("c-c-f-c", 3);
-    addTiles("C-C-r-C", 2);
-    addTiles("c-c-r-c", 1);
-    addTiles("r-f-r-f", 8);
-    addTiles("f-f-r-r", 9);
-    addTiles("f-r-r-r", 4);
-    addTiles("r-r-r-r", 1);
+    addTiles("C-C-frf1-C", 2);
+    addTiles("C-C-frf1-C", 1);
+    addTiles("frf0-f0-f0rf-f", 8);
+    addTiles("f-f-frf0-f0rf", 9);
+    addTiles("f-r-r-r", 4);// a revoir village
+    addTiles("r-r-r-r", 1);// a revoir village
 }
 
 

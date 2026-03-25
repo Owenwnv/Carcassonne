@@ -28,4 +28,10 @@ class PositionTest {
         assertEquals(10, p.getX());
         assertEquals(20, p.getY());
     }
+
+    @Test
+    void testToString() {
+        Position p = new Position(7, 8);
+        assertEquals("(7,8)", p.toString());
+    }
 }

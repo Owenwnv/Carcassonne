@@ -52,4 +52,16 @@ class GameTest {
         assertNotNull(drawn);
         assertEquals(drawn, game.getCurrentPlayer().getDrawnTile());
     }
+
+    @Test
+    void testPlayWithMeeplePlacement() {
+        Game game = new Game();
+        Player p1 = new Player("Zakaria");
+        game.addPlayer(p1);
+        Tile t = new Tile("c-f-c-f");
+        boolean success = game.play(t, 0, 0, true, 1);
+        assertTrue(success);
+        assertEquals(6, p1.getMeeples());
+        assertEquals("Zakaria", game.getBoard().getTile(0, 0).getMeepleOwner());
+    }
 }

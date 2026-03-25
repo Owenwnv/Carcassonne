@@ -31,6 +31,9 @@ loop conn ref = do
         Just (Offers tuile joueur)      -> handleOffers conn ref tuile joueur
         Just (Places src tuile x y mee) -> handlePlaces conn ref src tuile x y mee
         Just Closes                     -> handleFin conn ref
+        Just (Elects id' "player")       -> do  
+            modifyIORef ref (\gs -> gs { players = players gs ++ [id'] })
+            loop conn ref
         _                               -> loop conn ref
 
 main :: IO ()
@@ -48,23 +51,27 @@ sendScores :: Connection -> Map.Map PlayerId Int -> IO ()
 sendScores conn scores = mapM_ send (Map.toList scores)
     where send (pid, pts) = sendTextData conn (pack $ "referee SCORES " <> pid <> " " <> show pts)
 
+-- tourne en continue et ne s'arrete pas
 handlePlaces :: Connection -> IORef GameState -> String -> String -> Int -> Int -> String -> IO ()
 handlePlaces conn ref src tileStr x y meeple = do
     gs <- readIORef ref
     case parseTile tileStr of
-        Nothing -> sendBlame conn "invalid-tile"
-        loop conn ref
-        Just t  -> case placeTile gs t (x, y) of
-            Nothing  -> sendBlame conn "illegal-position"
+        Nothing -> do
+            sendBlame conn "invalid-tile"
             loop conn ref
+        Just t  -> case placeTile gs t (x, y) of
+            Nothing  -> do
+                sendBlame conn "illegal-position"
+                loop conn ref
             Just gs' -> do
                 let gs'' = if meeple == "none" then Just gs'
                            else do
                                sid <- parseSid meeple
                                placeMeeple gs' src (x,y) sid
                 case gs'' of
-                    Nothing  -> sendBlame conn "illegal-meeple"
-                    loop conn ref
+                    Nothing  -> do 
+                        sendBlame conn "illegal-meeple"
+                        loop conn ref
                     Just gs3 -> do
                         writeIORef ref gs3
                         let (gs4, scores) = evaluerStructures gs3 False

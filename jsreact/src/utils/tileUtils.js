@@ -1,12 +1,12 @@
 export function codeToFileName(code) {
-  let file = code;
+  if (!code) return "";
+  let file = code.replace(":", "_");
+  if (code.includes(":")) {
+    return file;
+  }
 
-  file = file.replace(':', '_');
-
-  if (/[A-Z]/.test(code)) {
-    file = file.toLowerCase() + '_shield';
-  } else {
-    file = file.toLowerCase();
+  if (code.includes("C")) {
+    return file + '_shield';
   }
 
   return file;

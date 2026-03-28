@@ -27,7 +27,12 @@ export default function GamePage() {
   }
 
   return (
-    <div style={{ display: "flex" }}>
+    <div style={{ display: "flex",
+          justifyContent: "center",
+          alignItems: "flex-start",
+          gap: "40px",
+          marginTop: "20px"
+          }}>
       <Board
         board={board}
         onPlace={handlePlaceTile}

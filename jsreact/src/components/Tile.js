@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import { codeToFileName } from "../utils/tileUtils";
 
-export default function Tile({ code }) {
-  const [rotation, setRotation] = useState(0);
-
+export default function Tile({ code, rotation = 0 }) {
   if (!code) return <div className="tile empty" />;
 
   const fileName = codeToFileName(code);
@@ -14,7 +11,6 @@ export default function Tile({ code }) {
       className="tile"
       src={imgSrc}
       alt={code}
-      onClick={() => setRotation((r) => (r + 90) % 360)}
       style={{
         transform: `rotate(${rotation}deg)`
       }}

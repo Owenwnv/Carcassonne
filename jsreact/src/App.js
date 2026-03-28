@@ -1,11 +1,11 @@
 import "./App.css";
-import Board from "./components/Board";
+import GamePage from "./GamePage";
 
 export default function App() {
   return (
     <div className="app">
-            <img src="/img/logo.png" alt="Carcassonne" className="logo" />
-      <Board />
+      <img src="/img/logo.png" alt="Carcassonne" className="logo" />
+      <GamePage />
     </div>
   );
 }

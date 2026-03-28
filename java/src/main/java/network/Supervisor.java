@@ -54,3 +54,45 @@ public class Supervisor extends WebSocketClient {
     public void onClose(int code, String reason, boolean remote) {
         System.out.println("[supervisor] Déconnecté : " + reason);
     }
+    @Override
+    public void onError(Exception e) {
+        System.err.println("[supervisor] Erreur : " + e.getMessage());
+    }
+
+    private void handlePlaces(Message msg) {
+        if (!msg.getSource().equals(currentPlayer())) return;
+
+        pendingTile = null;
+        nextPlayer();
+
+        if (deck.isEmpty()) {
+            send(ID + " CLOSES");
+        } else {
+            offerNextTile();
+        }
+    }
+
+    private void handleBlames(Message msg) {
+        if (pendingTile != null) {
+            send(ID + " OFFERS " + pendingTile + " " + currentPlayer());
+        }
+    }
+
+    private void offerNextTile() {
+        Tile tile = deck.draw();
+        if (tile == null) {
+            send(ID + " CLOSES");
+            return;
+        }
+        pendingTile = tile.getCode();
+        send(ID + " OFFERS " + pendingTile + " " + currentPlayer());
+    }
+
+    private String currentPlayer() {
+        return playerIds.get(currentPlayerIndex);
+    }
+
+    private void nextPlayer() {
+        currentPlayerIndex = (currentPlayerIndex + 1) % playerIds.size();
+    }
+    }

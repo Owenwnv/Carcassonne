@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Board from "./components/Board";
-import Sidebar from "./components/Sidebar";
+import Board from "../components/Board";
+import Sidebar from "../components/Sidebar";
 
 export default function GamePage() {
   const [board, setBoard] = useState({});

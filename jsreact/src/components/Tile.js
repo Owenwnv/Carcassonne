@@ -12,7 +12,8 @@ export default function Tile({ code, rotation = 0 }) {
       src={imgSrc}
       alt={code}
       style={{
-        transform: `rotate(${rotation}deg)`
+        transform: `rotate(${rotation}deg)`,
+        transition: "transform 0.3s"
       }}
     />
   );

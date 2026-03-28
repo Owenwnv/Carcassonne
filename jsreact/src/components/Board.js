@@ -20,7 +20,9 @@ export default function Board({ board, onPlace, hoverPos, setHoverPos, currentTi
                   onClick={() => onPlace(x, y)}
                   onMouseEnter={() => setHoverPos(key)}
                   onMouseLeave={() => setHoverPos(null)}
-                  style={{ position: "relative" }}
+                  style={{ position: "relative",
+                    border: hoverPos === key ? "2px solid #4caf50" : "1px solid #ccc"
+                   }}
                 >
                   <Tile
                     code={board[key]?.code}

@@ -1,8 +1,11 @@
 package game;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class TileTest {
 
@@ -68,5 +71,16 @@ class TileTest {
         assertEquals(1, tile.getMeepleZone());
         
         assertFalse(tile.placeMeeple("Wassim", 2), "Ne doit pas pouvoir placer un deuxième meeple sur la même tuile");
+    }
+
+    @Test
+    void testGetSegmentsOnSide() {
+        Tile complexTile = new Tile("c-frf0-c-f");
+        List<String> eastSegments = complexTile.getSegmentsOnSide(game.util.Direction.EAST);
+        
+        assertEquals(3, eastSegments.size(), "Le bord 'frf0' doit être découpé en 3 segments");
+        assertEquals("f", eastSegments.get(0));
+        assertEquals("r", eastSegments.get(1));
+        assertEquals("f0", eastSegments.get(2));
     }
 }

@@ -1,8 +1,10 @@
 package game;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
 
@@ -87,5 +89,13 @@ class BoardTest {
         assertTrue(json.contains("\"x\": 0"), "manque x");
         assertTrue(json.contains("\"y\": 0"), "manque y");
         assertTrue(json.contains("\"code\": \"c-f-c-f\""), "manque code tuile");
+    }
+
+    @Test
+    void testIncompatibleSidesRefused() {
+        Tile city = new Tile("c-c-c-c");
+        board.place(city, 0, 0);
+        Tile field = new Tile("f-f-f-f");
+        assertFalse(board.checkNeighbors(field, 0, 1));
     }
 }

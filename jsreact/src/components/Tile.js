@@ -1,20 +1,13 @@
 import { codeToFileName } from "../utils/tileUtils";
 
-export default function Tile({ code, rotation = 0 }) {
-  if (!code) return <div className="tile empty" />;
-
-  const fileName = codeToFileName(code);
-  const imgSrc = `/img/tiles/${fileName}.jpg`;
-
+export default function Tile({ code, rotation = 0, style = {} }) {
+  if (!code) return null;
   return (
     <img
-      className="tile"
-      src={imgSrc}
+      src={`/img/tiles/${codeToFileName(code)}.jpg`}
       alt={code}
-      style={{
-        transform: `rotate(${rotation}deg)`,
-        transition: "transform 0.3s"
-      }}
+      style={{ transform: `rotate(${rotation}deg)`, ...style }}
+      onError={e => { e.target.style.opacity = 0.3; }}
     />
   );
 }

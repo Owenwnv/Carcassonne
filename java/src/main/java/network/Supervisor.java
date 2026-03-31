@@ -2,9 +2,6 @@ package network;
 
 import java.net.URI;
 import java.util.List;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
@@ -24,11 +21,6 @@ public class Supervisor extends WebSocketClient {
     private final Deck deck;
     private int currentPlayerIndex = 0;
     private String pendingTile = null;
-    private boolean started = false;
-    private boolean waitingReferee = false;
-    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    private ScheduledFuture<?> advanceTask = null;
- 
 
     /**
      * Initialise le superviseur réseau avec la liste des joueurs prévus.
@@ -64,6 +56,7 @@ public class Supervisor extends WebSocketClient {
 
     switch (msg.getKeyword()) {
         case "PLACES":
+            // tuile de départ posée par jax -> lancer le premier tour
             if (msg.getSource().equals(ID) && pendingTile == null) {
                 offerNextTile();
                 return;
@@ -109,16 +102,7 @@ public class Supervisor extends WebSocketClient {
      * @param msg le message de blâme
      */
     private void handleBlames(Message msg) {
-        // referee a rejeté → annuler l'avance du tour
-        if (advanceTask != null) {
-            advanceTask.cancel(false);
-            advanceTask = null;
-        }
-        waitingReferee = false;
- 
-        // re-offrir la même tuile au même joueur
         if (pendingTile != null) {
-            System.out.println("[supervisor] Placement rejeté, re-offre : " + pendingTile);
             send(ID + " OFFERS " + pendingTile + " " + currentPlayer());
         }
     }

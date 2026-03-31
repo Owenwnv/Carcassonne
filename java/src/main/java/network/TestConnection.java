@@ -1,3 +1,9 @@
+package network;
+
+import java.util.List;
+
+
+
 public class TestConnection {
     public static void main(String[] args) throws Exception {
         String playerId = args.length > 0 ? args[0] : "bot1";

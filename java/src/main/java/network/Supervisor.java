@@ -45,8 +45,8 @@ public class Supervisor extends WebSocketClient {
         if (msg == null) return;
 
         switch (msg.getKeyword()) {
-            case "PLACES" -> handlePlaces(msg);
-            case "BLAMES" -> handleBlames(msg);
+            case "PLACES" : handlePlaces(msg); break;
+            case "BLAMES" : handleBlames(msg); break;
         }
     }
 

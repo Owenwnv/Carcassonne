@@ -6,7 +6,7 @@ import org.java_websocket.server.WebSocketServer;
 import java.net.InetSocketAddress;
 
 public class BoardServer extends WebSocketServer {
-
+    public  String lastBoardJson = "[]";
     public BoardServer(int port) {
         super(new InetSocketAddress(port));
     }
@@ -14,6 +14,7 @@ public class BoardServer extends WebSocketServer {
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
         System.out.println("[BoardServer] React connecté");
+        conn.send(lastBoardJson); // envoie l'état actuel immédiatement
     }
     @Override
     public void onClose(WebSocket conn, int code, String reason, boolean remote) {

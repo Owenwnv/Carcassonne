@@ -20,7 +20,7 @@ java:
 	cd java && mvn -q exec:java -Dexec.mainClass="network.TestConnection" -Dexec.args="bot2 react-viewer"
 
 referee:
-	cd haskell && ./referee
+	cd haskell && ghc -o referee Rules.hs Referee.hs && ./referee
 
 # Outils Python
 record:

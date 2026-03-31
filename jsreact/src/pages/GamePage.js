@@ -18,6 +18,9 @@ export default function GamePage() {
   const [connected, setConnected] = useState(false);
   const [myTurn, setMyTurn] = useState(false);
   const wsRef = useRef(null);
+  // PLACES en attente : { rank, key, tile } — on attend le message suivant pour confirmer
+  const pendingPlaceRef = useRef(null);
+  const rankRef = useRef(1);
 
   const addLog = useCallback((text, type = "info") => {
     setLog(prev => [...prev.slice(-199), { text, type }]);
@@ -47,6 +50,26 @@ export default function GamePage() {
       const words = evt.data.trim().split(/\s+/);
       if (words.length < 2) return;
       const [src, keyword, ...params] = words;
+
+      const myRank = rankRef.current++;
+
+      // Flush ou annulation du PLACES en attente
+      if (pendingPlaceRef.current) {
+        const pending = pendingPlaceRef.current;
+        const isBlameForPending = keyword === "BLAMES" && params[0] === String(pending.rank);
+        if (isBlameForPending) {
+          // Annulation : on n'applique pas le placement
+          addLog(`✗ BLAME rang ${params[0]}: ${params[1]} — placement annulé`, "blame");
+          pendingPlaceRef.current = null;
+          return;
+        } else {
+          // Confirmation : on applique le placement
+          setBoard(prev => ({ ...prev, [pending.key]: pending.tile }));
+          addLog(`⬛ ${pending.src} pose ${pending.tileCode} en ${pending.x}:${pending.y}`, "place");
+          pendingPlaceRef.current = null;
+        }
+      }
+
       switch (keyword) {
         case "OFFERS":
           setCurrentTile(params[0] || null);
@@ -59,8 +82,14 @@ export default function GamePage() {
           const coordStr = params[1];
           if (coordStr?.includes(":")) {
             const [x, y] = coordStr.split(":").map(Number);
-            setBoard(prev => ({ ...prev, [`${x},${y}`]: { code: params[0], rotation: 0 } }));
-            addLog(`⬛ ${src} pose ${params[0]} en ${x}:${y}`, "place");
+            // On met en attente — le prochain message confirme ou annule
+            pendingPlaceRef.current = {
+              rank: myRank,
+              key: `${x},${y}`,
+              tile: { code: params[0], rotation: 0 },
+              tileCode: params[0],
+              src, x, y
+            };
           }
           break;
         }
@@ -81,6 +110,12 @@ export default function GamePage() {
           addLog(`⚑ ${params[0]} = ${params[1]}`, "info");
           break;
         case "CLOSES":
+          // Flush le dernier pending (fin de partie, plus de BLAMES possible)
+          if (pendingPlaceRef.current) {
+            const p = pendingPlaceRef.current;
+            setBoard(prev => ({ ...prev, [p.key]: p.tile }));
+            pendingPlaceRef.current = null;
+          }
           addLog("🏁 Partie terminée !", "score");
           setCurrentTile(null);
           setMyTurn(false);

@@ -21,6 +21,21 @@ public class ReflectorClient extends WebSocketClient {
     private final BoardServer boardServer;
     private final Map<String, Integer> scores = new HashMap<>();
 
+    // Rang du prochain message reçu (le réflecteur garantit l'ordre global)
+    private int currentRank = 1;
+
+    // Un PLACES en attente de confirmation : on attend le message suivant pour savoir
+    // si le referee va émettre un BLAMES sur ce rang
+    private static class PendingPlace {
+        final int rank;
+        final Tile tile;
+        final int x, y;
+        PendingPlace(int rank, Tile tile, int x, int y) {
+            this.rank = rank; this.tile = tile; this.x = x; this.y = y;
+        }
+    }
+    private PendingPlace pendingPlace = null;
+
     /**
      * Construit et connecte le client au Réflecteur cible.
      *
@@ -60,16 +75,52 @@ public class ReflectorClient extends WebSocketClient {
     public void onMessage(String raw) {
         Message msg = Message.parse(raw);
         if (msg == null) return;
+
+        int myRank = currentRank++;
+
+        // Avant de traiter le nouveau message, on regarde si un PLACES est en attente.
+        // Si c'est un BLAMES ciblant ce rang, on annule. Sinon on confirme.
+        if (pendingPlace != null) {
+            boolean cancelled = msg.getKeyword().equals("BLAMES")
+                && String.valueOf(pendingPlace.rank).equals(msg.getParam(0));
+            if (cancelled) {
+                System.out.println("[BLAMES] placement rang " + pendingPlace.rank
+                    + " annulé : " + msg.getParam(1));
+                pendingPlace = null;
+                handleBlames(msg);
+                return;
+            } else {
+                commitPending();
+            }
+        }
+
         switch (msg.getKeyword()) {
             case "OFFERS": handleOffers(msg); break;
-            case "PLACES": handlePlaces(msg); break;
+            case "PLACES": handlePlaces(msg, myRank); break;
             case "BLAMES": handleBlames(msg); break;
             case "SCORES": handleScores(msg); break;
             case "ELECTS": handleElects(msg); break;
             case "LEAVES": handleLeaves(msg); break;
-            case "CLOSES": gameOver = true; break;
+            case "CLOSES":
+                if (pendingPlace != null) commitPending();
+                gameOver = true;
+                break;
             default: System.out.println("[ignored] " + msg);
         }
+    }
+
+    /** Applique définitivement le PLACES en attente sur le board local. */
+    private void commitPending() {
+        board.place(pendingPlace.tile, pendingPlace.x, pendingPlace.y);
+        System.out.println(">>> placement confirmé rang " + pendingPlace.rank
+            + " : " + pendingPlace.tile.getCode()
+            + " en " + pendingPlace.x + ":" + pendingPlace.y);
+        if (boardServer != null) {
+            String json = board.exportToJson();
+            boardServer.lastBoardJson = json;
+            boardServer.broadcast(json);
+        }
+        pendingPlace = null;
     }
 
     @Override
@@ -121,21 +172,16 @@ public class ReflectorClient extends WebSocketClient {
      *
      * @param msg le message validant le placement
      */
-    private void handlePlaces(Message msg) {
-        String source = msg.getSource();
+    private void handlePlaces(Message msg, int rank) {
         String tileCode = msg.getParam(0);
         String coordStr = msg.getParam(1);
         if (coordStr == null || !coordStr.contains(":")) return;
         String[] coords = coordStr.split(":");
         int x = Integer.parseInt(coords[0]);
         int y = Integer.parseInt(coords[1]);
-        board.place(new Tile(tileCode), x, y);
-        System.out.println(">>> " + source + " a posé " + tileCode + " en " + x + ":" + y);
-        if (boardServer != null) {
-            String json = board.exportToJson();
-            boardServer.lastBoardJson = json;
-            boardServer.broadcast(json);
-        }
+        // On ne pose pas encore : on met en attente pour voir si un BLAMES arrive
+        pendingPlace = new PendingPlace(rank, new Tile(tileCode), x, y);
+        System.out.println("[PLACES pending] rang " + rank + " : " + tileCode + " en " + x + ":" + y);
     }
 
     /**

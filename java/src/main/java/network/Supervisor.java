@@ -9,6 +9,10 @@ import org.java_websocket.handshake.ServerHandshake;
 import game.Deck;
 import game.Tile;
 
+/**
+ * Superviseur basique simulant le comportement maître d'un arbitre réseau. 
+ * Il distribue les tuiles, impose la première pose et surveille la pioche.
+ */
 public class Supervisor extends WebSocketClient {
 
     private static final String ID = "jax";
@@ -18,6 +22,13 @@ public class Supervisor extends WebSocketClient {
     private int currentPlayerIndex = 0;
     private String pendingTile = null;
 
+    /**
+     * Initialise le superviseur réseau avec la liste des joueurs prévus.
+     *
+     * @param uri l'adresse web socket cible
+     * @param playerIds la liste des identifiants des joueurs
+     * @throws Exception en cas d'erreur réseau
+     */
     public Supervisor(String uri, List<String> playerIds) throws Exception {
         super(new URI(uri));
         this.playerIds = playerIds;
@@ -54,11 +65,18 @@ public class Supervisor extends WebSocketClient {
     public void onClose(int code, String reason, boolean remote) {
         System.out.println("[supervisor] Déconnecté : " + reason);
     }
+    
     @Override
     public void onError(Exception e) {
         System.err.println("[supervisor] Erreur : " + e.getMessage());
     }
 
+    /**
+     * Traite les placements validés et passe au joueur suivant. 
+     * Provoque la fermeture de la session si la pioche est vide.
+     *
+     * @param msg le message détaillant le placement
+     */
     private void handlePlaces(Message msg) {
         if (!msg.getSource().equals(currentPlayer())) return;
 
@@ -72,12 +90,21 @@ public class Supervisor extends WebSocketClient {
         }
     }
 
+    /**
+     * Répète l'offre au joueur actif en cas de sanction/blâme pour l'obliger à rejouer.
+     *
+     * @param msg le message de blâme
+     */
     private void handleBlames(Message msg) {
         if (pendingTile != null) {
             send(ID + " OFFERS " + pendingTile + " " + currentPlayer());
         }
     }
 
+    /**
+     * Extrait la prochaine tuile de la pioche et l'offre au joueur courant
+     * via une requête réseau "OFFERS".
+     */
     private void offerNextTile() {
         Tile tile = deck.draw();
         if (tile == null) {
@@ -88,10 +115,18 @@ public class Supervisor extends WebSocketClient {
         send(ID + " OFFERS " + pendingTile + " " + currentPlayer());
     }
 
+    /**
+     * Récupère l'identifiant du joueur dont c'est actuellement le tour de jeu.
+     *
+     * @return le pseudo du joueur
+     */
     private String currentPlayer() {
         return playerIds.get(currentPlayerIndex);
     }
 
+    /**
+     * Passe la main au joueur suivant dans la boucle de jeu.
+     */
     private void nextPlayer() {
         currentPlayerIndex = (currentPlayerIndex + 1) % playerIds.size();
     }

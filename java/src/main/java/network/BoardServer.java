@@ -1,12 +1,23 @@
 package network;
 
+import java.net.InetSocketAddress;
+
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
-import java.net.InetSocketAddress;
 
+/**
+ * Serveur WebSocket tournant localement chargé d'envoyer l'état 
+ * du plateau en direct à l'application web React.
+ */
 public class BoardServer extends WebSocketServer {
     public  String lastBoardJson = "[]";
+    
+    /**
+     * Démarre le serveur local sur un port précis.
+     *
+     * @param port le numéro du port d'écoute
+     */
     public BoardServer(int port) {
         super(new InetSocketAddress(port));
     }
@@ -16,6 +27,7 @@ public class BoardServer extends WebSocketServer {
         System.out.println("[BoardServer] React connecté");
         conn.send(lastBoardJson); // envoie l'état actuel immédiatement
     }
+    
     @Override
     public void onClose(WebSocket conn, int code, String reason, boolean remote) {
         System.out.println("[BoardServer] React déconnecté");

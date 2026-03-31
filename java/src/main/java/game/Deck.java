@@ -4,16 +4,26 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Représente la pioche contenant toutes les tuiles de la partie.
+ */
 public class Deck {
 
     private List<Tile> tiles;
 
+    /**
+     * Construit une nouvelle pioche, l'initialise avec les 72 tuiles
+     * standard du jeu et les mélange aléatoirement.
+     */
     public Deck() {
         tiles = new ArrayList<>();
         initTiles();
         Collections.shuffle(tiles);
     }
 
+    /**
+     * Charge toutes les tuiles spécifiques nécessaires au jeu de base.
+     */
    private void initTiles() {
     addTiles("f-f-r-f:A", 2);
     addTiles("f-f-f-f:A",4);
@@ -45,13 +55,23 @@ public class Deck {
     addTiles("r-r-r-r", 1);// a revoir village
 }
 
-
+    /**
+     * Ajoute plusieurs exemplaires d'une même tuile dans la pioche.
+     *
+     * @param code le code identifiant la tuile
+     * @param count le nombre de tuiles identiques à générer
+     */
     private void addTiles(String code, int count) {
         for (int i = 0; i < count; i++) {
             tiles.add(new Tile(code));
         }
     }
 
+    /**
+     * Retire et renvoie la première tuile de la pioche.
+     *
+     * @return la tuile piochée, ou null si la pioche est vide
+     */
     public Tile draw() {
         if (tiles.isEmpty())
             return null;
@@ -59,6 +79,11 @@ public class Deck {
         return tiles.remove(0);
     }
 
+    /**
+     * Vérifie si la pioche est épuisée.
+     *
+     * @return true s'il ne reste aucune tuile, false sinon
+     */
     public Boolean isEmpty(){
         return tiles.isEmpty();
     }

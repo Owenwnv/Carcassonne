@@ -9,6 +9,11 @@ import org.java_websocket.handshake.ServerHandshake;
 import game.Board;
 import game.Tile;
 
+/**
+ * Client de connexion se greffant au serveur réflecteur officiel. 
+ * Il agit comme un robot (Bot) autonome qui interprète les messages 
+ * et joue intelligemment sur le réseau.
+ */
 public class ReflectorClient extends WebSocketClient {    
     private final String playerId;
     private final Board board = new Board();
@@ -16,6 +21,14 @@ public class ReflectorClient extends WebSocketClient {
     private final BoardServer boardServer;
     private final Map<String, Integer> scores = new HashMap<>();
 
+    /**
+     * Construit et connecte le client au Réflecteur cible.
+     *
+     * @param uri l'adresse web socket cible
+     * @param playerId le nom du bot sur le réseau
+     * @param withBoardServer déclenche le serveur de synchronisation avec React si true
+     * @throws Exception si la connexion échoue
+     */
     public ReflectorClient(String uri, String playerId, boolean withBoardServer) throws Exception {
         super(new URI(uri));
         this.playerId = playerId;
@@ -29,7 +42,18 @@ public class ReflectorClient extends WebSocketClient {
         send(playerId + " ENTERS");
     }
 
+    /**
+     * Vérifie si la partie sur le serveur est clôturée.
+     *
+     * @return true si la session est terminée
+     */
     public boolean isGameOver() { return gameOver; }
+    
+    /**
+     * Récupère le tableau des scores actualisé en direct par le réseau.
+     *
+     * @return une Map liant les identifiants aux points obtenus
+     */
     public Map<String, Integer> getScores() { return scores; }
 
     @Override
@@ -58,6 +82,13 @@ public class ReflectorClient extends WebSocketClient {
         System.err.println("[" + playerId + "] erreur : " + e.getMessage());
     }
 
+    /**
+     * Écoute les attributions de tuiles. Si le serveur désigne ce Bot,
+     * l'algorithme cherche de manière autonome le premier emplacement valide
+     * et envoie sa requête de placement.
+     *
+     * @param msg le message contenant l'offre réseau
+     */
     private void handleOffers(Message msg) {
     String tuileCode = msg.getParam(0);
     String joueur = msg.getParam(1);
@@ -83,6 +114,13 @@ public class ReflectorClient extends WebSocketClient {
     if (!played) System.out.println("[BOT " + playerId + "] Impossible de jouer " + tuileCode);
 }
 
+    /**
+     * Gère la validation d'un coup effectuée par l'arbitre.
+     * Met à jour le plateau virtuel local et transfère immédiatement 
+     * le nouveau JSON à l'application web.
+     *
+     * @param msg le message validant le placement
+     */
     private void handlePlaces(Message msg) {
         String source = msg.getSource();
         String tileCode = msg.getParam(0);
@@ -100,10 +138,21 @@ public class ReflectorClient extends WebSocketClient {
         }
     }
 
+    /**
+     * Traite un avis de sanction (blâme) envoyé par l'arbitre.
+     *
+     * @param msg le message de blâme
+     */
     private void handleBlames(Message msg) {
         System.out.println("[BLAMES] rang=" + msg.getParam(0) + " raison=" + msg.getParam(1));
     }
 
+    /**
+     * Récolte et met à jour les attributions de points de victoire
+     * diffusées sur le réflecteur.
+     *
+     * @param msg le message contenant les scores
+     */
     private void handleScores(Message msg) {
         String pid = msg.getParam(0);
         int pts = Integer.parseInt(msg.getParam(1));
@@ -111,18 +160,40 @@ public class ReflectorClient extends WebSocketClient {
         System.out.println("[SCORES] " + pid + " gagne " + pts + " pts");
     }
 
+    /**
+     * Signale les attributions de rôle en début de partie.
+     *
+     * @param msg le message désignant les rôles
+     */
     private void handleElects(Message msg) {
         System.out.println("[ELECTS] " + msg.getParam(0) + " est " + msg.getParam(1));
     }
 
+    /**
+     * Traite l'information de départ réseau d'un participant.
+     *
+     * @param msg le message de départ
+     */
     private void handleLeaves(Message msg) {
         System.out.println("[LEAVES] " + msg.getSource() + " quitte");
     }
 
+    /**
+     * Construit et expédie une requête réseau pour forcer le placement 
+     * physique d'une tuile et potentiellement d'un pion sur le réflecteur.
+     *
+     * @param tile le code complet de la tuile rotatée
+     * @param x la coordonnée X visée
+     * @param y la coordonnée Y visée
+     * @param meeple l'identifiant de la zone du meeple (ou "none")
+     */
     public void sendPlace(String tile, int x, int y, String meeple) {
         send(playerId + " PLACES " + tile + " " + x + ":" + y + " " + meeple);
     }
 
+    /**
+     * Déconnecte proprement le client du réflecteur en annonçant son départ.
+     */
     public void leave() {
         if (isOpen()) send(playerId + " LEAVES");
     }

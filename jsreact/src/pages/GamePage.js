@@ -3,7 +3,8 @@ import Board from "../components/Board";
 import Sidebar from "../components/Sidebar";
 
 const REFLECTOR_URL = "ws://localhost:3000";
-const MY_ID = "react-viewer";
+const params = new URLSearchParams(window.location.search);
+const MY_ID = params.get("player") || "spectator";
 
 export default function GamePage() {
   const [board, setBoard] = useState({});
@@ -33,10 +34,14 @@ export default function GamePage() {
     wsRef.current = ws;
 
     ws.onopen = () => {
-      setConnected(true);
-      ws.send(`${MY_ID} ENTERS`);
-      addLog(`Connecté comme ${MY_ID}`, "place");
-    };
+  setConnected(true);
+  if (MY_ID !== "spectator") {
+    ws.send(`${MY_ID} ENTERS`);
+    addLog(`Connecté comme ${MY_ID}`, "place");
+  } else {
+    addLog("Connecté comme spectateur", "info");
+  }
+};
 
     ws.onmessage = (evt) => {
       const words = evt.data.trim().split(/\s+/);
@@ -95,10 +100,19 @@ export default function GamePage() {
   }, [addLog]);
 
   function handlePlace(x, y) {
-    if (!myTurn || !currentTile) return;
-    sendMsg(`${MY_ID} PLACES ${currentTile} ${x}:${y} none`);
-    setMyTurn(false);
+  if (!myTurn || !currentTile) return;
+  
+  // appliquer la rotation au code de la tuile
+  let rotatedTile = currentTile;
+  const turns = (rotation / 90) % 4;
+  for (let i = 0; i < turns; i++) {
+    const parts = rotatedTile.split("-");
+    rotatedTile = `${parts[3]}-${parts[0]}-${parts[1]}-${parts[2]}`;
   }
+  
+  sendMsg(`${MY_ID} PLACES ${rotatedTile} ${x}:${y} none`);
+  setMyTurn(false);
+}
 
   return (
     <div className="game-layout">

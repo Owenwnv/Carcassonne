@@ -3,29 +3,22 @@ import java.util.List;
 
 public class TestConnection {
     public static void main(String[] args) throws Exception {
-        String playerId = args.length > 0 ? args[0] : "bot1";
-        String opponent = args.length > 1 ? args[1] : "bot2";
+        String player1 = args.length > 0 ? args[0] : "player1";
+        String player2 = args.length > 1 ? args[1] : "player2";
 
-        ReflectorClient client = new ReflectorClient("ws://localhost:3000", playerId, true);
-        client.connectBlocking();
-
-        ReflectorClient client2 = new ReflectorClient("ws://localhost:3000", opponent, false);
-        client2.connectBlocking();
-
-        System.out.println("Démarrage dans 3 secondes...");
+        System.out.println("En attente des joueurs... Ouvrez React sur localhost:3001");
+        System.out.println("Démarrage dans 10 secondes...");
         Thread.sleep(10000);
 
-        Supervisor sup = new Supervisor("ws://localhost:3000", List.of(playerId, opponent));
+        Supervisor sup = new Supervisor("ws://localhost:3000", List.of(player1, player2));
         sup.connectBlocking();
 
-        while (!client.isGameOver()) {
-            Thread.sleep(100);
-        }
+        System.out.println("Partie lancée ! " + player1 + " vs " + player2);
 
-        client.leave();
-        client.closeBlocking();
-        client2.leave();
-        client2.closeBlocking();
-        System.out.println("Déconnecté.");
+        // garder le programme vivant jusqu'à CLOSES
+        while (sup.isOpen()) {
+            Thread.sleep(5000);
+        }
+        System.out.println("Partie terminée.");
     }
 }

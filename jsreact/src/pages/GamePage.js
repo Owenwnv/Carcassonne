@@ -2,7 +2,12 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Board from "../components/Board";
 import Sidebar from "../components/Sidebar";
 
-const REFLECTOR_URL = "ws://localhost:3000";
+//pour jouer sur 2 pc differents 
+const REFLECTOR_URL = "ws://172.18.12.94:3000";
+
+//le meme pc 
+//const REFLECTOR_URL = "ws://localhost:3000";
+
 const params = new URLSearchParams(window.location.search);
 const MY_ID = params.get("player") || "spectator";
 
@@ -137,7 +142,7 @@ export default function GamePage() {
   function handlePlace(x, y) {
   if (!myTurn || !currentTile) return;
   
-  // appliquer la rotation au code de la tuile
+  // Calculer le code rotaté à envoyer sur le réseau
   let rotatedTile = currentTile;
   const turns = (rotation / 90) % 4;
   for (let i = 0; i < turns; i++) {

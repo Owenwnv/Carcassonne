@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from "react";
-import { codeToFileName } from "../utils/tileUtils";
+import { codeToFileAndRotation } from "../utils/tileUtils";
 
 const TILE_SIZE = 72;
 const GAP = 1;
@@ -94,21 +94,30 @@ export default function Board({ board, currentTile, rotation, onPlace }) {
           onMouseEnter={() => isPlaceable && setHovering(key)}
           onMouseLeave={() => setHovering(null)}
         >
-          {tile && (
-            <img
-              src={`/img/tiles/${codeToFileName(tile.code)}.jpg`}
-              alt={tile.code}
-              style={{ width:"100%", height:"100%", objectFit:"cover", transform:`rotate(${tile.rotation||0}deg)`, display:"block", pointerEvents:"none" }}
-              onError={e => { e.target.style.opacity = 0.3; }}
-            />
-          )}
-          {isPlaceable && isHovered && (
-            <img
-              src={`/img/tiles/${codeToFileName(currentTile)}.jpg`}
-              alt="preview"
-              style={{ position:"absolute", top:0, left:0, width:"100%", height:"100%", objectFit:"cover", transform:`rotate(${rotation}deg)`, opacity:0.5, pointerEvents:"none" }}
-            />
-          )}
+          {tile && (() => {
+            const { file, rotation: rot } = codeToFileAndRotation(tile.code);
+            return (
+              <img
+                src={`/img/tiles/${file}.jpg`}
+                alt={tile.code}
+                style={{ width:"100%", height:"100%", objectFit:"cover", transform:`rotate(${rot}deg)`, display:"block", pointerEvents:"none" }}
+                onError={e => { e.target.style.opacity = 0.3; }}
+              />
+            );
+          })()}
+          {isPlaceable && isHovered && (() => {
+            const { file, rotation: baseRot } = codeToFileAndRotation(currentTile);
+            // baseRot corrige l'orientation canonique du fichier,
+            // rotation est l'angle supplémentaire choisi par le joueur
+            const totalRot = (baseRot + rotation + 360) % 360;
+            return (
+              <img
+                src={`/img/tiles/${file}.jpg`}
+                alt="preview"
+                style={{ position:"absolute", top:0, left:0, width:"100%", height:"100%", objectFit:"cover", transform:`rotate(${totalRot}deg)`, opacity:0.5, pointerEvents:"none" }}
+              />
+            );
+          })()}
         </div>
       );
     }

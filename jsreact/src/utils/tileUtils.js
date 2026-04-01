@@ -7,36 +7,39 @@ const VALID_TILES = new Set([
   "f-f-f-f_A","f-f-frf0-f0rf","f-f-r-f_A","f-r-r-r","frf0-f0-f0rf-f","r-r-r-r"
 ]);
 
-// Fait tourner un code d'un quart de tour (haut→gauche→bas→droite→haut)
+// Fait tourner un code d'un quart de tour horaire
 function rotateCode(code) {
-  if (code.includes(":A")) return code; // abbaye, pas de rotation
+  if (code.includes(":A")) return code;
   const parts = code.split("-");
-  // rotation horaire : [top, right, bottom, left] → [left, top, right, bottom]
   return `${parts[3]}-${parts[0]}-${parts[1]}-${parts[2]}`;
 }
 
-export function codeToFileName(code) {
-  if (!code) return "";
+// Retourne { file, rotation } où rotation est en degrés CSS à appliquer.
+// On cherche le fichier canonique en tournant le code ; la CSS doit compenser
+// dans le sens inverse (si on a tourné i fois le code pour trouver le fichier,
+// l'image canonique est en avance de i*90° → on applique -i*90 pour revenir).
+export function codeToFileAndRotation(code) {
+  if (!code) return { file: "", rotation: 0 };
 
-  // abbaye
-  if (code.includes(":A")) return code.replace(":A", "_A");
+  if (code.includes(":A")) return { file: code.replace(":A", "_A"), rotation: 0 };
 
   const base = code.split(":")[0];
-
-  // Essaie les 4 rotations
   let current = base;
   for (let i = 0; i < 4; i++) {
-    // avec shield
     const parts = current.split("-").slice(0, 4);
     const hasShield = parts.some(p => p[0] === "C");
     const candidate = hasShield ? current + "_shield" : current;
-    if (VALID_TILES.has(candidate)) return candidate;
+    if (VALID_TILES.has(candidate)) return { file: candidate, rotation: (-i * 90 + 360) % 360 };
     current = rotateCode(current);
   }
 
-  // Pas trouvé → retourne le code brut (affichera le alt text)
   console.warn("Tuile inconnue:", code);
-  return base;
+  return { file: base, rotation: 0 };
+}
+
+// Rétrocompatibilité — retourne juste le nom de fichier
+export function codeToFileName(code) {
+  return codeToFileAndRotation(code).file;
 }
 
 export function getBorderType(side) {

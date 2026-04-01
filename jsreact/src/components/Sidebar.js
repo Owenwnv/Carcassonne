@@ -1,6 +1,6 @@
 import { codeToFileName, PLAYER_COLORS } from "../utils/tileUtils";
 
-export default function Sidebar({ currentTile, rotation, onRotate, players, scores, currentPlayer, myId, deckCount, log, connected }) {
+export default function Sidebar({ currentTile, rotation, onRotate, players, scores, currentPlayer, myId, deckCount, log, connected, meeplePhase, onNoMeeple }) {
   const maxScore = Math.max(1, ...Object.values(scores));
   return (
     <div className="sidebar">
@@ -24,7 +24,13 @@ export default function Sidebar({ currentTile, rotation, onRotate, players, scor
               onError={e => { e.target.style.opacity=0.3; }}
             />
             <div className="current-tile-code">{currentTile}</div>
-            <button className="rotate-btn" onClick={onRotate}>↻ Rotation</button>
+            {meeplePhase ? (
+              <button className="rotate-btn" onClick={onNoMeeple} style={{background:"#333", borderColor:"#666", color:"#ccc"}}>
+                ✕ Sans meeple
+              </button>
+            ) : (
+              <button className="rotate-btn" onClick={onRotate}>↻ Rotation</button>
+            )}
           </div>
         ) : (
           <div style={{color:"var(--text-muted)", fontSize:"0.8rem", textAlign:"center", padding:"12px 0"}}>

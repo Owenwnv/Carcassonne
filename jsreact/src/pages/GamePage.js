@@ -3,10 +3,9 @@ import Board from "../components/Board";
 import Sidebar from "../components/Sidebar";
 
 //pour jouer sur 2 pc differents 
-const REFLECTOR_URL = "ws://172.18.12.94:3000";
+//const REFLECTOR_URL = "ws://172.18.12.94:3000";
 
-//le meme pc 
-//const REFLECTOR_URL = "ws://localhost:3000";
+const REFLECTOR_URL = "ws://localhost:3000";
 
 const params = new URLSearchParams(window.location.search);
 const MY_ID = params.get("player") || "spectator";
@@ -22,8 +21,8 @@ export default function GamePage() {
   const [log, setLog] = useState([]);
   const [connected, setConnected] = useState(false);
   const [myTurn, setMyTurn] = useState(false);
+  const [meeplePhase, setMeeplePhase] = useState(null);
   const wsRef = useRef(null);
-  // PLACES en attente : { rank, key, tile } — on attend le message suivant pour confirmer
   const pendingPlaceRef = useRef(null);
   const rankRef = useRef(1);
 
@@ -42,14 +41,14 @@ export default function GamePage() {
     wsRef.current = ws;
 
     ws.onopen = () => {
-  setConnected(true);
-  if (MY_ID !== "spectator") {
-    ws.send(`${MY_ID} ENTERS`);
-    addLog(`Connecté comme ${MY_ID}`, "place");
-  } else {
-    addLog("Connecté comme spectateur", "info");
-  }
-};
+      setConnected(true);
+      if (MY_ID !== "spectator") {
+        ws.send(`${MY_ID} ENTERS`);
+        addLog(`Connecté comme ${MY_ID}`, "place");
+      } else {
+        addLog("Connecté comme spectateur", "info");
+      }
+    };
 
     ws.onmessage = (evt) => {
       const words = evt.data.trim().split(/\s+/);
@@ -58,17 +57,18 @@ export default function GamePage() {
 
       const myRank = rankRef.current++;
 
-      // Flush ou annulation du PLACES en attente
       if (pendingPlaceRef.current) {
         const pending = pendingPlaceRef.current;
         const isBlameForPending = keyword === "BLAMES" && params[0] === String(pending.rank);
         if (isBlameForPending) {
-          // Annulation : on n'applique pas le placement
           addLog(`✗ BLAME rang ${params[0]}: ${params[1]} — placement annulé`, "blame");
           pendingPlaceRef.current = null;
+          if (pending.src === MY_ID) {
+            setMeeplePhase(null);
+            setMyTurn(true);
+          }
           return;
         } else {
-          // Confirmation : on applique le placement
           setBoard(prev => ({ ...prev, [pending.key]: pending.tile }));
           addLog(`⬛ ${pending.src} pose ${pending.tileCode} en ${pending.x}:${pending.y}`, "place");
           pendingPlaceRef.current = null;
@@ -80,6 +80,7 @@ export default function GamePage() {
           setCurrentTile(params[0] || null);
           setCurrentPlayer(params[1] || null);
           setRotation(0);
+          setMeeplePhase(null);
           setMyTurn(params[1] === MY_ID);
           addLog(`→ OFFERS ${params[0]} pour ${params[1]}`, params[1] === MY_ID ? "score" : "info");
           break;
@@ -87,7 +88,6 @@ export default function GamePage() {
           const coordStr = params[1];
           if (coordStr?.includes(":")) {
             const [x, y] = coordStr.split(":").map(Number);
-            // On met en attente — le prochain message confirme ou annule
             pendingPlaceRef.current = {
               rank: myRank,
               key: `${x},${y}`,
@@ -115,7 +115,6 @@ export default function GamePage() {
           addLog(`⚑ ${params[0]} = ${params[1]}`, "info");
           break;
         case "CLOSES":
-          // Flush le dernier pending (fin de partie, plus de BLAMES possible)
           if (pendingPlaceRef.current) {
             const p = pendingPlaceRef.current;
             setBoard(prev => ({ ...prev, [p.key]: p.tile }));
@@ -124,6 +123,7 @@ export default function GamePage() {
           addLog("🏁 Partie terminée !", "score");
           setCurrentTile(null);
           setMyTurn(false);
+          setMeeplePhase(null);
           break;
         default: break;
       }
@@ -139,24 +139,42 @@ export default function GamePage() {
     return () => ws.close();
   }, [addLog]);
 
+  const pendingMoveRef = useRef(null);
+
   function handlePlace(x, y) {
-  if (!myTurn || !currentTile) return;
-  
-  // Calculer le code rotaté à envoyer sur le réseau
-  let rotatedTile = currentTile;
-  const turns = (rotation / 90) % 4;
-  for (let i = 0; i < turns; i++) {
-    const parts = rotatedTile.split("-");
-    rotatedTile = `${parts[3]}-${parts[0]}-${parts[1]}-${parts[2]}`;
+    if (!myTurn || !currentTile) return;
+
+    let rotatedTile = currentTile;
+    const turns = (rotation / 90) % 4;
+    for (let i = 0; i < turns; i++) {
+      const parts = rotatedTile.split("-");
+      rotatedTile = `${parts[3]}-${parts[0]}-${parts[1]}-${parts[2]}`;
+    }
+
+    pendingMoveRef.current = { x, y, tileCode: rotatedTile };
+    setMyTurn(false);
+    setMeeplePhase({ x, y, tileCode: rotatedTile });
   }
-  
-  sendMsg(`${MY_ID} PLACES ${rotatedTile} ${x}:${y} none`);
-  setMyTurn(false);
-}
+
+  function handleMeeple(segment) {
+    if (!pendingMoveRef.current) return;
+    const { x, y, tileCode } = pendingMoveRef.current;
+    sendMsg(`${MY_ID} PLACES ${tileCode} ${x}:${y} ${segment}`);
+    pendingMoveRef.current = null;
+    setMeeplePhase(null);
+  }
+
+  function handleNoMeeple() {
+    if (!pendingMoveRef.current) return;
+    const { x, y, tileCode } = pendingMoveRef.current;
+    sendMsg(`${MY_ID} PLACES ${tileCode} ${x}:${y} none`);
+    pendingMoveRef.current = null;
+    setMeeplePhase(null);
+  }
 
   return (
     <div className="game-layout">
-      {myTurn && (
+      {myTurn && !meeplePhase && (
         <div style={{
           position: "absolute", top: 56, left: "50%", transform: "translateX(-50%)",
           background: "#c8960c", color: "#1a1208", padding: "6px 20px",
@@ -167,11 +185,25 @@ export default function GamePage() {
           À VOTRE TOUR — cliquez une case surlignée
         </div>
       )}
+      {meeplePhase && (
+        <div style={{
+          position: "absolute", top: 56, left: "50%", transform: "translateX(-50%)",
+          background: "#2196f3", color: "#fff", padding: "6px 20px",
+          borderRadius: 4, fontFamily: "Cinzel, serif", fontWeight: 700,
+          fontSize: "0.85rem", letterSpacing: 2, zIndex: 20,
+          boxShadow: "0 2px 16px #2196f388"
+        }}>
+          PLACER UN MEEPLE — choisissez une zone ou passez
+        </div>
+      )}
       <Board
         board={board}
-        currentTile={myTurn ? currentTile : null}
+        currentTile={myTurn && !meeplePhase ? currentTile : null}
         rotation={rotation}
         onPlace={handlePlace}
+        meeplePhase={meeplePhase}
+        onMeeple={handleMeeple}
+        onNoMeeple={handleNoMeeple}
       />
       <Sidebar
         currentTile={currentTile}
@@ -184,6 +216,8 @@ export default function GamePage() {
         deckCount={deckCount}
         log={log}
         connected={connected}
+        meeplePhase={meeplePhase}
+        onNoMeeple={handleNoMeeple}
       />
     </div>
   );

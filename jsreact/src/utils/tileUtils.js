@@ -7,20 +7,19 @@ const VALID_TILES = new Set([
   "f-f-f-f_A","f-f-frf0-f0rf","f-f-r-f_A","f-r-r-r","frf0-f0-f0rf-f","r-r-r-r"
 ]);
 
-// Fait tourner un code d'un quart de tour horaire
-function rotateCode(code) {
+
+// Fait tourner un code d'un quart de tour anti-horaire (pour chercher le fichier canonique)
+function rotateCodeCCW(code) {
   if (code.includes(":A")) return code;
   const parts = code.split("-");
-  return `${parts[3]}-${parts[0]}-${parts[1]}-${parts[2]}`;
+  return `${parts[1]}-${parts[2]}-${parts[3]}-${parts[0]}`;
 }
 
 // Retourne { file, rotation } où rotation est en degrés CSS à appliquer.
-// On cherche le fichier canonique en tournant le code ; la CSS doit compenser
-// dans le sens inverse (si on a tourné i fois le code pour trouver le fichier,
-// l'image canonique est en avance de i*90° → on applique -i*90 pour revenir).
+// On cherche le fichier en tournant le code dans le sens anti-horaire ;
+// chaque tour anti-horaire = +90° CSS à appliquer pour revenir à l'orientation voulue.
 export function codeToFileAndRotation(code) {
   if (!code) return { file: "", rotation: 0 };
-
   if (code.includes(":A")) return { file: code.replace(":A", "_A"), rotation: 0 };
 
   const base = code.split(":")[0];
@@ -29,8 +28,8 @@ export function codeToFileAndRotation(code) {
     const parts = current.split("-").slice(0, 4);
     const hasShield = parts.some(p => p[0] === "C");
     const candidate = hasShield ? current + "_shield" : current;
-    if (VALID_TILES.has(candidate)) return { file: candidate, rotation: (-i * 90 + 360) % 360 };
-    current = rotateCode(current);
+    if (VALID_TILES.has(candidate)) return { file: candidate, rotation: i * 90 };
+    current = rotateCodeCCW(current);
   }
 
   console.warn("Tuile inconnue:", code);

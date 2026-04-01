@@ -19,7 +19,60 @@ function getAdjacentPositions(board) {
   return candidates;
 }
 
-export default function Board({ board, currentTile, rotation, onPlace }) {
+function MeepleOverlay({ sz, onMeeple, onNoMeeple }) {
+  const zones = [
+    { zone: "n", label: "▲", style: { gridArea:"n", alignSelf:"start",  justifySelf:"center" } },
+    { zone: "e", label: "▶", style: { gridArea:"e", alignSelf:"center", justifySelf:"end" } },
+    { zone: "s", label: "▼", style: { gridArea:"s", alignSelf:"end",   justifySelf:"center" } },
+    { zone: "w", label: "◀", style: { gridArea:"w", alignSelf:"center", justifySelf:"start" } },
+    { zone: "c", label: "●", style: { gridArea:"c", alignSelf:"center", justifySelf:"center" } },
+  ];
+  return (
+    <div style={{ position:"absolute", inset:0, zIndex:10,
+      display:"grid", gridTemplate:'"n n n" 1fr "w c e" 1fr "s s s" 1fr' }}>
+      {zones.map(({ zone, label, style }) => (
+        <button key={zone}
+          onClick={(e) => { e.stopPropagation(); onMeeple(zone); }}
+          style={{
+            ...style,
+            background: "rgba(33,150,243,0.85)",
+            border: "2px solid #fff",
+            borderRadius: "50%",
+            width: Math.max(14, sz * 0.28),
+            height: Math.max(14, sz * 0.28),
+            cursor: "pointer",
+            color: "#fff",
+            fontSize: Math.max(8, sz * 0.14),
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 0,
+            margin: 2,
+            boxShadow: "0 1px 6px #0008",
+          }}
+          onMouseEnter={e => e.currentTarget.style.background = "rgba(33,150,243,1)"}
+          onMouseLeave={e => e.currentTarget.style.background = "rgba(33,150,243,0.85)"}
+          title={`Meeple ${zone.toUpperCase()}`}
+        >
+          {label}
+        </button>
+      ))}
+      <button
+        onClick={(e) => { e.stopPropagation(); onNoMeeple(); }}
+        style={{
+          position: "absolute", bottom: -22, left: "50%", transform: "translateX(-50%)",
+          background: "#333", border: "1px solid #666", color: "#ccc",
+          fontSize: Math.max(8, sz * 0.11), padding: "1px 6px", borderRadius: 3,
+          cursor: "pointer", whiteSpace: "nowrap", zIndex: 11,
+        }}
+      >
+        Sans meeple
+      </button>
+    </div>
+  );
+}
+
+export default function Board({ board, currentTile, rotation, onPlace, meeplePhase, onMeeple, onNoMeeple }) {
   const containerRef = useRef(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
@@ -65,8 +118,11 @@ export default function Board({ board, currentTile, rotation, onPlace }) {
 
   const placeables = getAdjacentPositions(board);
 
+  const allKeys = [...Object.keys(board), ...placeables];
+  if (meeplePhase) allKeys.push(`${meeplePhase.x},${meeplePhase.y}`);
+
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const k of [...Object.keys(board), ...placeables]) {
+  for (const k of allKeys) {
     const [x, y] = k.split(",").map(Number);
     if (x < minX) minX = x; if (x > maxX) maxX = x;
     if (y < minY) minY = y; if (y > maxY) maxY = y;
@@ -79,8 +135,9 @@ export default function Board({ board, currentTile, rotation, onPlace }) {
     for (let x = minX; x <= maxX; x++) {
       const key = `${x},${y}`;
       const tile = board[key];
-      const isPlaceable = !tile && placeables.has(key) && currentTile;
+      const isPlaceable = !tile && placeables.has(key) && currentTile && !meeplePhase;
       const isHovered = hovering === key;
+      const isMeepleTarget = meeplePhase && `${meeplePhase.x},${meeplePhase.y}` === key;
       const px = offset.x + (x - minX) * CELL * scale;
       const py = offset.y + (maxY - y) * CELL * scale;
       const sz = TILE_SIZE * scale;
@@ -97,24 +154,36 @@ export default function Board({ board, currentTile, rotation, onPlace }) {
           {tile && (() => {
             const { file, rotation: rot } = codeToFileAndRotation(tile.code);
             return (
-              <img
-                src={`/img/tiles/${file}.jpg`}
-                alt={tile.code}
-                style={{ width:"100%", height:"100%", objectFit:"cover", transform:`rotate(${rot}deg)`, display:"block", pointerEvents:"none" }}
+              <img src={`/img/tiles/${file}.jpg`} alt={tile.code}
+                style={{ width:"100%", height:"100%", objectFit:"cover",
+                  transform:`rotate(${rot}deg)`, display:"block", pointerEvents:"none" }}
                 onError={e => { e.target.style.opacity = 0.3; }}
               />
             );
           })()}
+
+          {isMeepleTarget && !tile && (() => {
+            const { file, rotation: rot } = codeToFileAndRotation(meeplePhase.tileCode);
+            return (
+              <img src={`/img/tiles/${file}.jpg`} alt={meeplePhase.tileCode}
+                style={{ width:"100%", height:"100%", objectFit:"cover",
+                  transform:`rotate(${rot}deg)`, display:"block", pointerEvents:"none" }}
+                onError={e => { e.target.style.opacity = 0.3; }}
+              />
+            );
+          })()}
+
+          {isMeepleTarget && (
+            <MeepleOverlay sz={sz} onMeeple={onMeeple} onNoMeeple={onNoMeeple} />
+          )}
+
           {isPlaceable && isHovered && (() => {
             const { file, rotation: baseRot } = codeToFileAndRotation(currentTile);
-            // baseRot corrige l'orientation canonique du fichier,
-            // rotation est l'angle supplémentaire choisi par le joueur
             const totalRot = (baseRot + rotation + 360) % 360;
             return (
-              <img
-                src={`/img/tiles/${file}.jpg`}
-                alt="preview"
-                style={{ position:"absolute", top:0, left:0, width:"100%", height:"100%", objectFit:"cover", transform:`rotate(${totalRot}deg)`, opacity:0.5, pointerEvents:"none" }}
+              <img src={`/img/tiles/${file}.jpg`} alt="preview"
+                style={{ position:"absolute", top:0, left:0, width:"100%", height:"100%",
+                  objectFit:"cover", transform:`rotate(${totalRot}deg)`, opacity:0.5, pointerEvents:"none" }}
               />
             );
           })()}
@@ -130,13 +199,9 @@ export default function Board({ board, currentTile, rotation, onPlace }) {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="board-area"
-      onMouseDown={onMouseDown}
-      onMouseMove={onMouseMove}
-      onMouseUp={onMouseUp}
-      onMouseLeave={onMouseUp}
+    <div ref={containerRef} className="board-area"
+      onMouseDown={onMouseDown} onMouseMove={onMouseMove}
+      onMouseUp={onMouseUp} onMouseLeave={onMouseUp}
     >
       <div style={{ position:"absolute", top:0, left:0, width:0, height:0 }}>
         {cells}

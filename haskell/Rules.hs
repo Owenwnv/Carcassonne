@@ -180,7 +180,7 @@ fitsAt board t@(Tuile n e s o _) c@(x,y) = if Map.null board then True else case
                                             True -> False
                                             False -> case Map.member (x, y-1) board || Map.member (x+1, y) board || Map.member (x, y+1) board || Map.member (x-1, y) board of
                                                         False -> False
-                                                        True -> check (x, y-1) 0 board && check (x+1, y) 1 board && check (x, y+1) 2 board && check (x-1, y) 3 board
+                                                        True -> check (x, y+1) 0 board && check (x+1, y) 1 board && check (x, y-1) 2 board && check (x-1, y) 3 board
     where
             check p@(c1,c2) k plateau = case Map.lookup p plateau of
                                             Just (Tuile n1 e1 s1 o1 _) -> case k of
@@ -193,7 +193,7 @@ fitsAt board t@(Tuile n e s o _) c@(x,y) = if Map.null board then True else case
 
 
 voisins :: Coordonnee -> [Coordonnee]
-voisins (x,y) = [(x,y-1), (x+1,y), (x,y+1), (x-1,y)]
+voisins (x,y) = [(x,y+1), (x+1,y), (x,y-1), (x-1,y)]
 
 voisinsVide :: Coordonnee -> Board -> [Coordonnee]
 voisinsVide (x,y) board = filter (\e -> Map.notMember e board) (voisins (x,y))
@@ -256,9 +256,9 @@ tousLesSegments board = concatMap f (Map.toList board)
 
 -- Un bord est ouvert si la case voisine dans cette direction est vide
 estOuvert :: Board -> Coordonnee -> Int -> Bool
-estOuvert board (x,y) 0 = Map.notMember (x, y-1) board
+estOuvert board (x,y) 0 = Map.notMember (x, y+1) board
 estOuvert board (x,y) 1 = Map.notMember (x+1, y) board
-estOuvert board (x,y) 2 = Map.notMember (x, y+1) board
+estOuvert board (x,y) 2 = Map.notMember (x, y-1) board
 estOuvert board (x,y) 3 = Map.notMember (x-1, y) board
 estOuvert _ _ _          = False
 
